@@ -1,0 +1,20 @@
+# Installed dependencies and generated build/cache files
+node_modules/
+prototype/dist/
+.vite-cache/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+
+# Local operating-system files and development-server logs
+.DS_Store
+Thumbs.db
+Desktop.ini
+prototype/dev-server*.log
+
+# Local environment configuration (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template

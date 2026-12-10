@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>业务方案配置试配草稿</title>
+<style>
+  body { margin:0; background:#f3f6fa; color:#172c42; font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  main { margin:8vh auto; width:min(900px,91%); }
+  h1 { font-size:30px; margin-bottom:.35rem; }
+  header p, article p { color:#405971; margin:0 0 .75rem; }
+  article { border:1px solid #d6e1ec; background:white; padding:1.15rem 1.4rem; margin:.85rem 0; border-radius:8px; }
+  h2 { font-size:19px; margin:0 0 .25rem; }
+  a { color:#174fa9; text-underline-offset:.2em; display:inline-block; margin-right:1.2rem; }
+</style>
+<main>
+<header><h1>业务方案配置试配草稿</h1>
+<p>三个案例均保留为草稿。此核对环境使用 6200 当前代码，草稿和试配身份保存在本页所属的浏览器环境。</p></header>
+<article><h2>内蒙古收展 · 合格与绩优费用支持</h2><p>两套标准、人员择高、按中支归集。</p>
+<a data-user="u-trial-nm" href="./#/schemes/XH-REVIEW-20261124-S-nm11/rewards">查看奖励项</a><a data-user="u-trial-nm" href="./#/schemes/XH-REVIEW-20261124-S-nm11/review">查看检查结果</a></article>
+<article><h2>总公司团险 · 职域分红险 TOP50</h2><p>自然月排名、季度核准与划拨。</p>
+<a data-user="u-trial-hq" href="./#/schemes/XH-REVIEW-20261124-S-top50/rewards">查看奖励项</a><a data-user="u-trial-hq" href="./#/schemes/XH-REVIEW-20261124-S-top50/review">查看检查结果</a></article>
+<article><h2>湖北 2026 年 6 月 · 新人三鑫津贴</h2><p>按签约日切分首期，首期达标和达标次数决定后续奖项。</p>
+<a data-user="u-hb-1" href="./#/schemes/XH-REVIEW-20261124-S-hb06/rewards">查看奖励项</a><a data-user="u-hb-1" href="./#/schemes/XH-REVIEW-20261124-S-hb06/review">查看检查结果</a></article>
+</main>
+<script>
+  for (const link of document.querySelectorAll('[data-user]')) {
+    link.addEventListener('click', () => localStorage.setItem('xinhua-plan-lifecycle-user', link.dataset.user));
+  }
+</script>
+</html>

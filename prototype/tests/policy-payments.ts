@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { buildSeed } from '@/mock/lifecycle';
+import { exampleDraft, historicalPolicySample } from '@/mock/settlementExamples';
+import { USERS } from '@/mock/users';
+import { adjustSettleRow, importSettleDetails } from '@/utils/engine';
+import { distribute, policyBreakdown, sumMoney } from '@/utils/policyPayments';
+
+test('到单演示按原方案档位计奖，调整后逐分可核对，原已审定单保留原值', () => {
+  const w = buildSeed();
+  const source = w.lc.docs.find(d => d.no === 'DX2026020002')!;
+  const original = JSON.stringify(source);
+  const scheme = w.schemes.find(s => s.id === source.schemeIds[0])!;
+  const user = USERS[0], doc = exampleDraft(source, scheme, user.id)!;
+  const ctx = { w: { schemes: [scheme], lc: { ...w.lc, docs: [doc] } }, user, now: '2026-11-30 10:00' };
+  assert.equal(doc.amount, 5000);
+  adjustSettleRow(ctx, doc.id, doc.payload.rows![0].id, 200, '核增');
+  assert.deepEqual(policyBreakdown(doc.payload.rows!).map(r => r.net), [2520, 1680, 625, 375]);
+  adjustSettleRow(ctx, doc.id, doc.payload.rows![0].id, -3999.99, '复核');
+  assert.equal(sumMoney(policyBreakdown(doc.payload.rows!).map(r => r.net)), doc.amount);
+  assert.deepEqual(distribute(-2, [99, 1], [0.25, 20]), [-0.25, -1.75]);
+  const historic = historicalPolicySample(source, scheme.rewards[0].name);
+  assert.equal(historic.length, 40);
+  for (const row of historic) assert.equal(sumMoney(policyBreakdown([row]).map(p => p.net)), row.amount + row.adjust);
+  assert.equal(JSON.stringify(source), original);
+});
+
+test('逐单奖励独立判档，重复清单拦截，手工导入覆盖模拟金额并保留原始核定金额', () => {
+  const w = buildSeed();
+  const source = w.lc.docs.find(d => d.no === 'DX2026020003')!;
+  const scheme = w.schemes.find(s => s.id === source.schemeIds[0])!;
+  const user = USERS[0], doc = exampleDraft(source, scheme, user.id)!;
+  const ctx = { w: { schemes: [scheme], lc: { ...w.lc, docs: [doc, source] } }, user, now: '2026-11-30 10:00' };
+  assert.deepEqual(policyBreakdown(doc.payload.rows!).map(p => p.amount), [666, 18888, 666]);
+  const csv = readFileSync('src/assets/荣耀单件奖-手工兑现演示.csv', 'utf8');
+  const snapshot = JSON.stringify(doc);
+  assert.throws(() => importSettleDetails(ctx, doc.id, '重复.csv', csv + csv.trimEnd().split('\n').at(-1)), /重复/);
+  assert.equal(JSON.stringify(doc), snapshot);
+  assert.throws(() => importSettleDetails(ctx, source.id, '已审定.csv', csv), /不能修改/);
+  importSettleDetails(ctx, doc.id, '手工.csv', csv);
+  assert.equal(doc.amount, 20886);
+  assert.equal(doc.payload.people, 2);
+  assert.equal(doc.payload.source, 'import');
+  assert.equal(sumMoney(doc.payload.orgRows!.map(o => o.amount)), doc.amount);
+  assert.equal(doc.attachments[0].name, '手工.csv');
+  adjustSettleRow(ctx, doc.id, doc.payload.rows![0].id, -1, '复核');
+  const lines = policyBreakdown(doc.payload.rows!);
+  assert.deepEqual(lines.map(l => l.amount), [666, 18888, 666, 666]);
+  assert.equal(sumMoney(lines.map(l => l.net)), 20885);
+});

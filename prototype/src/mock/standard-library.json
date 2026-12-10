@@ -1,0 +1,6782 @@
+{
+ "source": {
+  "dimensions": "标准维度库",
+  "indicators": "新华人寿·方案管理指标库（02 指标本体、03 指标维度、06 枚举值）"
+ },
+ "categories": [
+  "保费类",
+  "人力类",
+  "佣金类",
+  "人数类",
+  "件数类",
+  "继续率类",
+  "收费率类",
+  "组织类"
+ ],
+ "indicatorDimensions": [
+  {
+   "code": "P-06",
+   "name": "产品",
+   "multi": false,
+   "values": [
+    "健康无忧",
+    "多倍保",
+    "天利",
+    "宏愿人生",
+    "宏泰世家",
+    "宏禧来",
+    "尊悦",
+    "康健吉顺",
+    "康爱",
+    "畅行万里",
+    "盛世安盈",
+    "盛世荣耀",
+    "稳系列",
+    "美满",
+    "荣耀世家",
+    "荣耀臻享",
+    "荣耀鑫享",
+    "金利",
+    "金悦",
+    "金福满堂",
+    "金镶玉",
+    "鑫享人生",
+    "鑫满盈",
+    "其他",
+    "福盛世家"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-01",
+   "name": "险种",
+   "multi": false,
+   "values": [
+    "v3.5 健康无忧C款重大疾病保险",
+    "健康无忧A1款重大疾病保险",
+    "健康无忧A款重大疾病保险",
+    "健康无忧B款两全保险",
+    "健康无忧C5款重大疾病保险",
+    "健康无忧C6款重大疾病保险",
+    "健康无忧D1款重大疾病保险",
+    "健康无忧D款重大疾病保险",
+    "健康无忧卓越版重大疾病保险",
+    "健康无忧智赢版重大疾病保险",
+    "健康无忧重大疾病保险(C1款)",
+    "健康无忧重大疾病保险(C3款)",
+    "健康无忧重大疾病保险(专享版)",
+    "健康无忧重大疾病保险(宜家版)",
+    "健康无忧重大疾病保险(尊享版)",
+    "健康无忧青少年两全保险(B款)",
+    "健康无忧青少年重大疾病保险(A款)",
+    "健康无忧青少年重大疾病保险(C1款)",
+    "健康无忧青少年重大疾病保险(C3款)",
+    "健康无忧青少年重大疾病保险(尊享版)",
+    "附加健康无忧B款重大疾病保险",
+    "附加健康无忧青少年重大疾病保险(B款)",
+    "555v4.0 多倍保障重大疾病保险",
+    "556v3.5 多倍保障青少年重大疾病保险",
+    "健康多倍保庆典版重大疾病保险",
+    "多倍保障少儿重大疾病保险(庆典版)",
+    "多倍保障少儿重大疾病保险(智享版)",
+    "多倍保障少儿重大疾病保险(智赢版)",
+    "多倍保障少儿重大疾病保险(超越版)",
+    "多倍保障重大疾病保险",
+    "多倍保障重大疾病保险(A1款)",
+    "多倍保障重大疾病保险(庆典版)",
+    "多倍保障重大疾病保险(智享版)",
+    "多倍保障重大疾病保险(智赢版)",
+    "多倍保障重大疾病保险(超越版)",
+    "多倍保障青少年重大疾病保险",
+    "多倍保障青少年重大疾病保险(A1款)",
+    "天利年金保险(万能型)",
+    "鑫天利养老年金保险(万能型)",
+    "鑫天利卓越版养老年金保险(万能型)",
+    "宏愿人生养老年金保险(分红型)",
+    "宏泰世家终身寿险(分红型)",
+    "宏禧来两全保险(分红型)",
+    "新华尊悦年金保险(分红型)",
+    "新华尊悦终身年金保险(分红型)",
+    "附加住院尊悦医疗保险(费率可调)",
+    "康健吉顺A 款防癌疾病保险",
+    "康健吉顺A款防癌疾病保险",
+    "康健吉顺B款恶性肿瘤疾病保险",
+    "康健吉顺定期防癌疾病保险",
+    "康健吉顺恶性肿瘤疾病保险(卓越版)",
+    "康健吉顺恶性肿瘤疾病保险(智赢版)",
+    "康健吉顺恶性肿瘤疾病保险(超越版)",
+    "康爱卫士恶性肿瘤疾病保险",
+    "康爱无忧A款恶性肿瘤疾病保险",
+    "康爱无忧两全保险",
+    "康爱无忧二代防癌疾病保险",
+    "康爱无忧重度恶性肿瘤疾病保险",
+    "畅行万里两全保险",
+    "畅行万里智赢版两全保险",
+    "畅行万里臻享版两全保险",
+    "盛世安盈养老年金保险(分红型)",
+    "盛世安盈卓越版养老年金保险",
+    "盛世安盈卓越版养老年金保险(分红型)",
+    "盛世荣耀卓越版终身寿险(分红型)",
+    "盛世荣耀庆典版终身寿险",
+    "盛世荣耀庆典版终身寿险(分红型)",
+    "盛世荣耀智赢版终身寿险(分红型)",
+    "盛世荣耀盈家版终身寿险",
+    "盛世荣耀盈家版终身寿险(分红型)",
+    "盛世荣耀终身寿险(分红型)",
+    "稳得盈两全保险(分红型)",
+    "盛世美满两全保险",
+    "盛世美满两全保险(分红型)",
+    "美满人生保险",
+    "美满优选A款两全保险",
+    "美满优选两全保险",
+    "荣耀世家终身寿险(分红型)",
+    "盛世荣耀臻享版终身寿险",
+    "盛世荣耀臻享版终身寿险(分红型)",
+    "荣耀鑫享庆典版终身寿险",
+    "荣耀鑫享智享版终身寿险",
+    "荣耀鑫享智赢版终身寿险",
+    "荣耀鑫享终身寿险",
+    "荣耀鑫享赢家版终身寿险",
+    "金利优享终身寿险(万能型)",
+    "金利瑞享终身寿险(万能型)",
+    "金利稳盈终身寿险(万能型)",
+    "金利终身寿险(万能型)",
+    "鑫金利卓越版终身寿险(万能型)",
+    "鑫金利终身寿险(万能型)",
+    "尊佑金悦庆典版养老年金保险",
+    "金悦优选A款养老年金保险",
+    "金悦优选养老年金保险",
+    "金悦优选卓越版养老年金保险",
+    "金悦优选庆典版养老年金保险",
+    "金福满堂养老年金",
+    "金福满堂养老年金保险",
+    "附加金福满堂重大疾病保险",
+    "金镶玉年金保险",
+    "金镶玉年金保险(分红型)",
+    "鑫享人生添翼版养老年金保险",
+    "鑫满盈两全保险",
+    "135定期寿险(A款)",
+    "136定期寿险(B款)",
+    "137万年青终身寿险",
+    "167附加定期寿险",
+    "225人身保险附加住院补贴保险",
+    "264附加意外伤害医疗保险",
+    "294附加提前给付C款重大疾病保险",
+    "325人身意外伤害保险(附加险)",
+    "611吉庆有余两全保险(A款)(分红型)",
+    "616福如东海A款终身寿险(分红型)",
+    "623福如东海C款终身寿险(分红型)",
+    "634富贵人生两全保险(A款)(分红型)",
+    "636吉利相伴A款两全保险(分红型)",
+    "641幸福年年A款两全保险(分红型)",
+    "647v2.5吉星高照C款两全保险(分红型)",
+    "6521v2.5 尊享人生年金保险(分红型)",
+    "652v2.5 尊享人生年金保险(分红型)",
+    "717住院费用医疗保险(2007)(附)",
+    "718住院补贴医疗保险(2007)(附)",
+    "726附加住院费用A款医疗保险",
+    "727附加住院费用B款医疗保险",
+    "817多倍新守护少儿重大疾病保险",
+    "825多倍领航重大疾病保险(少儿版)",
+    "826健康惠享重大疾病保险",
+    "V2.5 美利金生终身年金保险(分红型)",
+    "V3.5 金彩一生终身年金保险",
+    "i他男性特定疾病保险",
+    "i她A款女性特定疾病保险",
+    "i宝少儿特定疾病保险",
+    "个人(2014)意外伤害保险",
+    "个人住院医疗保险",
+    "乐途无忧两全保险",
+    "乡村振兴综合意外伤害保险",
+    "住院补贴医疗保险(2007)",
+    "住院费用医疗保险(2007)",
+    "健康新享重大疾病保险",
+    "健康福享重大疾病保险",
+    "健康福星增额(2014)重大疾病保险",
+    "出行无忧(乐享版)",
+    "出行无忧(尊享版)",
+    "出行无忧(畅享版)",
+    "医药无忧医疗保险",
+    "华实人生终身年金保险",
+    "卓越优选专属商业养老保险",
+    "吉祥如意A款两全保险(分红型)",
+    "吉祥至尊两全保险(分红型)",
+    "多倍新守护重大疾病保险",
+    "多倍领航少儿重大疾病保险(赢家版)",
+    "多倍领航重大疾病保险",
+    "多倍领航重大疾病保险(赢家版)",
+    "安享人生即期养老年金保险",
+    "安康保",
+    "安心保",
+    "安心保臻选版定期重大疾病保险",
+    "安心保重大疾病保险",
+    "安欣意外伤害保险",
+    "安立宝少儿重大疾病保险",
+    "安途保",
+    "安鑫优选终身护理保险",
+    "宜家保",
+    "富享金生终身年金保险",
+    "尊佑荣耀终身寿险(分红型)",
+    "尊逸人生养老年金保险",
+    "小金刚少儿意外伤害保险",
+    "岁岁安鑫年金保险",
+    "康乐无忧两全保险",
+    "康健华尊医疗保险(费率可调)",
+    "康健华瑞终身重大疾病保险",
+    "康健华贵A款医疗保险",
+    "康健华贵B款医疗保险",
+    "康健无忧两全保险",
+    "康健无忧重大疾病保险(C 款)",
+    "康健无忧青少年重大疾病保险(C 款)",
+    "康健荣尊定期防癌疾病保险",
+    "康健长乐中老年癌症医疗保险",
+    "康健长佑长期医疗保险(费率可调)",
+    "康健长青防癌疾病保险",
+    "康寿长乐养老年金保险",
+    "康护无忧护理保险",
+    "惠享未来终身年金保险",
+    "惠加保A1款特定疾病保险",
+    "惠康优选医疗保险",
+    "惠添富年金保险",
+    "惠满金生养老年金保险",
+    "惠金享年金保险",
+    "惠金生年金保险",
+    "惠鑫享年金保险",
+    "成长阳光少儿教育年金保险(分红型)",
+    "新华惠康终身防癌疾病保险",
+    "未来星少儿两全保险",
+    "未来星臻享版少儿两全保险",
+    "特定细胞免疫疗法医疗保险",
+    "特药无忧药品费用医疗保险",
+    "珍守护卓越版定期寿险",
+    "珍守护定期寿险",
+    "珍守护智享版定期寿险",
+    "畅安公共交通工具A款意外伤害保险",
+    "畅行无忧A款两全保险",
+    "疫苗守护医疗意外保险",
+    "盛世恒盈年金保险(分红型)",
+    "祥佑定期寿险",
+    "祥和万家两全保险(分红型)",
+    "福享金生A款终身年金保险(分红型)",
+    "福享金生终身年金保险(分红型)",
+    "美利金生A款终身年金保险(分红型)",
+    "臻佑世家智赢版终身寿险",
+    "臻佑世家终身寿险",
+    "臻佑世家终身寿险(分红型)",
+    "荣耀终身寿险",
+    "裕享未来终身年金保险",
+    "裕如意年金保险",
+    "裕如意智赢版年金保险",
+    "裕满堂养老年金保险",
+    "金色阳光少儿两全保险",
+    "鑫享万家年金保险",
+    "鑫悦万家年金保险",
+    "鑫荣耀终身寿险",
+    "锦绣前程少儿教育年金保险",
+    "长相护长期护理保险",
+    "附加(2014)A款意外伤害医疗保险",
+    "附加(2014)B款意外伤害医疗保险",
+    "附加08定期重大疾病保险",
+    "附加09终身重大疾病保险",
+    "附加2016住院费用医疗保险(A款)",
+    "附加2016住院费用医疗保险(B款)",
+    "附加2016门急诊费用医疗保险(A款)",
+    "附加2016门急诊费用医疗保险(B款)",
+    "附加个人(2014)意外伤害保险",
+    "附加个人意外伤害保险",
+    "附加住院安心医疗保险(费率可调)",
+    "附加住院无忧医疗保险",
+    "附加住院津贴医疗保险",
+    "附加住院补贴A款医疗保险",
+    "附加安心重大疾病保险",
+    "附加安欣意外伤害医疗保险",
+    "附加小金刚少儿意外伤害医疗保险",
+    "附加少儿定期寿险",
+    "附加康乐无忧重大疾病保险",
+    "附加康健华安意外伤害医疗保险",
+    "附加康健无忧重大疾病保险",
+    "附加康健长安意外伤害保险",
+    "附加康健长安意外伤害医疗保险",
+    "附加心脑血管重症监护津贴医疗保险",
+    "附加恶性肿瘤A款疾病保险",
+    "附加恶性肿瘤疾病保险",
+    "附加惠加保女性优享特定疾病保险",
+    "附加惠加保特定疾病保险",
+    "附加意外伤害保险",
+    "附加意外伤害医疗保险",
+    "附加投保人豁免保费A款定期寿险",
+    "附加投保人豁免保费重大疾病保险",
+    "附加投保人豁免保费重大疾病保险(A款)",
+    "附加投保人豁免保费重大疾病保险(B款)",
+    "附加未来星少儿重大疾病保险",
+    "附加未来星臻享版少儿重大疾病保险",
+    "附加深造立业年金保险",
+    "附加爱满分定期寿险",
+    "附加特定心脑血管疾病保险",
+    "附加特定心脑血管疾病保险(A款)",
+    "附加珍守护少儿定期寿险",
+    "附加相伴无忧防癌疾病保险",
+    "附加福享两全保险",
+    "附加豁免保费轻中度疾病保险",
+    "附加豁免保费重大疾病保险",
+    "附加轻中度疾病保险",
+    "附加轻中度豁免保费疾病保险",
+    "附加轻症豁免保费疾病保险",
+    "附加金满多两全保险",
+    "附加金色阳光少儿重大疾病保险",
+    "附加鑫满多两全保险",
+    "附加长相伴终身住院津贴医疗保险",
+    "附加门急诊费用医疗保险",
+    "附加防癌疾病保险",
+    "附加高额交通工具意外伤害保险",
+    "附加高额交通工具意外伤害保险产品",
+    "颐养金生终身年金保险",
+    "福盛世家终身寿险",
+    "福盛世家添翼版终身寿险"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-02",
+   "name": "险种类型",
+   "multi": false,
+   "values": [
+    "健康险",
+    "两全险",
+    "万能险",
+    "分红险",
+    "年金险",
+    "寿险",
+    "其他",
+    "意外险",
+    "养老险",
+    "学平险",
+    "短期险"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-03",
+   "name": "主附险",
+   "multi": false,
+   "values": [
+    "主险",
+    "附加险",
+    "主险含附加险",
+    "必选主附险"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-04",
+   "name": "保障期限",
+   "multi": false,
+   "values": [
+    "1年及以内",
+    "定期",
+    "终身",
+    "一年期",
+    "十年期及以上"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-05",
+   "name": "缴费年期",
+   "multi": false,
+   "values": [
+    "趸交",
+    "3年交",
+    "5年交",
+    "10年交",
+    "15年交",
+    "20年交"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "P-07",
+   "name": "新单／续期／复效",
+   "multi": false,
+   "values": [
+    "新单",
+    "续期",
+    "复效"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "O-04",
+   "name": "职级",
+   "multi": false,
+   "values": [
+    "A101（试用/降级营销员）",
+    "A102（降级营销员）",
+    "A103（正式营销员）",
+    "A104（客户经理）",
+    "A105（高级客户经理）",
+    "A106（资深客户经理）",
+    "A201（业务主任）",
+    "A202（高级业务主任）",
+    "A203（资深业务主任）",
+    "A301（营业部经理）",
+    "A302（高级营业部经理）",
+    "A303（资深营业部经理）",
+    "Z111（收展员）",
+    "Z120（收展主任）",
+    "Z121（收展主管）",
+    "Z123（收展经理）",
+    "Z131（督管）",
+    "Z132（督管主管）",
+    "Z141（区总监）",
+    "Z211（银代客户经理）",
+    "Z213（银代渠道经理）",
+    "ZC（筹备（筹））"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "O-08",
+   "name": "团队",
+   "multi": false,
+   "values": [
+    "营业组",
+    "直辖组",
+    "育成组",
+    "营业部",
+    "主管管辖团队"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "O-10",
+   "name": "绩优／荣誉／聘才身份",
+   "multi": true,
+   "values": [
+    "绩优",
+    "非绩优",
+    "万C",
+    "双鑫",
+    "IDA",
+    "卓越人才",
+    "创业人才",
+    "聘才"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "O-13",
+   "name": "客户／准客户",
+   "multi": false,
+   "values": [
+    "客户",
+    "准客户",
+    "新客户",
+    "存量客户",
+    "高端客户"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "Q-01",
+   "name": "继续率",
+   "multi": false,
+   "values": [
+    "13个月继续率",
+    "25个月继续率"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "R-04b",
+   "name": "营业组",
+   "multi": false,
+   "values": [
+    "营业组",
+    "直辖组",
+    "育成组"
+   ],
+   "source": "枚举值"
+  },
+  {
+   "code": "X-01",
+   "name": "计价口径",
+   "multi": false,
+   "values": [
+    "折前",
+    "折后"
+   ],
+   "source": "项目补充"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "IDX-01",
+   "name": "首年期交保费",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "新单、缴费年期1年以上（不含趸交）",
+   "formula": null,
+   "alias": "期交保费、十年期保费",
+   "note": "已并入原“主险保费”（主附险＝主险）与“标准保费”（按标准件折算版本折算）；趸交不属本指标",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    }
+   ]
+  },
+  {
+   "id": "IDX-02",
+   "name": "规模保费-新单期交",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "新契约、规模保费口径",
+   "formula": null,
+   "alias": "新契约规模保费",
+   "note": "已并入原“短险保费”（险类＝短期险）与“健康险保费”（险类＝健康险）",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    }
+   ]
+  },
+  {
+   "id": "IDX-03",
+   "name": "规模保费-新单趸交",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "新单规模保费",
+   "formula": null,
+   "alias": "与“新单保费”同源，差异在是否含趸交",
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    }
+   ]
+  },
+  {
+   "id": "IDX-04",
+   "name": "价值保费",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按公司价值率折算后的保费",
+   "formula": "保费 × 价值率",
+   "alias": "当月价值保费",
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    }
+   ]
+  },
+  {
+   "id": "IDX-05",
+   "name": "FYC",
+   "kind": "原子",
+   "category": "佣金类",
+   "domains": [
+    "佣金类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "首年新契约直接佣金",
+   "formula": null,
+   "alias": "初佣、直接佣金",
+   "note": "有折前／折后（由 D04 打折情况判定）、全险种/期交主险两类切法。原文“所有险种”即不筛险种，归入“不限”，不另设取值",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    },
+    {
+     "code": "X-01",
+     "dimension": "计价口径",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-06",
+   "name": "续期保费",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "续期（第二次及以上）保费",
+   "formula": null,
+   "alias": "二次保费、2次保费",
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "续期"
+    }
+   ]
+  },
+  {
+   "id": "IDX-07",
+   "name": "复效保费",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "已失效保单复效产生的保费",
+   "formula": null,
+   "alias": null,
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "复效"
+    }
+   ]
+  },
+  {
+   "id": "IDX-08",
+   "name": "保单件数",
+   "kind": "原子",
+   "category": "件数类",
+   "domains": [
+    "件数类",
+    "保费类",
+    "继续率类"
+   ],
+   "unit": "件",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "新契约保单件数，一单多险种按保单号归并",
+   "formula": null,
+   "alias": "含学平险件数、期交主险件数",
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    },
+    {
+     "code": "Q-01",
+     "dimension": "继续率",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-09",
+   "name": "新增人力",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "方案期间内新签约/上岗人数",
+   "formula": null,
+   "alias": "新增上岗、新增人数",
+   "note": "已并入原“新增绩优人力”（人员属性＝绩优）",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-10",
+   "name": "转正人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "新人在考核期内达转正标准的人数",
+   "formula": "按人员去重计数（满足转正标准）",
+   "alias": "含首月转正、新增转正、绩优转正",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-11",
+   "name": "举绩人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "FYC>0 的人力",
+   "formula": "按人员去重计数（FYC>0）",
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-12",
+   "name": "合格人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "FYC≥3500（阈值参数化）",
+   "formula": "按人员去重计数（FYC≥3500）",
+   "alias": "收展渠道常用；内蒙古核对表按劳动制/代理制分列",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-13",
+   "name": "绩优人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "FYC≥3000（阈值参数化）",
+   "formula": "按人员去重计数（FYC≥阈值）",
+   "alias": "鑫人力、万C（FYC≥10000为万C口径）",
+   "note": "“鑫人力平移”＝基准期与考核期两段均达成（如1.1-1.31 与 2.1-2.10 都达 FYC≥3000），属比较口径，既非总量对比，也不另立本体",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-14",
+   "name": "规模人力",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "月末在册/在编人数",
+   "formula": null,
+   "alias": "在册人力、营销员总人数",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-15",
+   "name": "有效人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "按基本法有效人力口径认定",
+   "formula": "按人员去重计数（满足有效人力口径）",
+   "alias": "收展渠道按有效人力核定费用",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-16",
+   "name": "活动人力",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "当期有活动/参战记录的人数",
+   "formula": null,
+   "alias": "参战人力",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-17",
+   "name": "出勤人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "出勤天数达门槛的人数",
+   "formula": "按人员去重计数（出勤天数≥门槛）",
+   "alias": "出勤率=实际出勤天数/应出勤天数（法定工作日含调休）",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-18",
+   "name": "晋升人数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "晋升主管/业务经理/部经理/高级部经理人数",
+   "formula": null,
+   "alias": "含育成主管、育成业务经理",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-19",
+   "name": "引进人数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "同业引进/引进筹备经理、筹备主任人数",
+   "formula": null,
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-20",
+   "name": "结训人数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "通过岗前班/衔训班/转正班/金培训的人数",
+   "formula": null,
+   "alias": "培训班类型为维度",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-21",
+   "name": "增员人数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "推荐/直增上岗人数",
+   "formula": null,
+   "alias": "推荐新增、伯乐奖人数",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-22",
+   "name": "低继续人员数",
+   "kind": "派生",
+   "category": "继续率类",
+   "domains": [
+    "继续率类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "继续率低于阈值的业务员数",
+   "formula": "按人员去重计数（继续率<阈值）",
+   "alias": "用于兑现前置校验与扣罚",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "Q-01",
+     "dimension": "继续率",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-23",
+   "name": "营业组数",
+   "kind": "原子",
+   "category": "组织类",
+   "domains": [
+    "组织类"
+   ],
+   "unit": "个",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "营业组（直辖组）数量",
+   "formula": null,
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-24",
+   "name": "营业部数",
+   "kind": "原子",
+   "category": "组织类",
+   "domains": [
+    "组织类"
+   ],
+   "unit": "个",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "营业部数量",
+   "formula": null,
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-25",
+   "name": "达标营业组数",
+   "kind": "派生",
+   "category": "组织类",
+   "domains": [
+    "组织类"
+   ],
+   "unit": "个",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "组内达标记人数达门槛的营业组数",
+   "formula": "按营业组去重计数（达标记人数≥门槛）",
+   "alias": "三优组（组内鑫人力含主管≥3人）、1+N小组（主管达鑫且组员达鑫）",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-26",
+   "name": "到场客户数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类",
+    "人数类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "实际参加活动的客户人数",
+   "formula": null,
+   "alias": "银代按网点到场客户数；已并入原“到场准新人数”（人员属性＝准新人）",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    },
+    {
+     "code": "O-13",
+     "dimension": "客户／准客户",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-27",
+   "name": "活动场次",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类",
+    "组织类"
+   ],
+   "unit": "场",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "茶会/OPP/家宴/产说会/创说会等举办场次",
+   "formula": null,
+   "alias": "活动类型为维度；常有个人限场+机构限场双封顶",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-28",
+   "name": "拜访量",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "次",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "业务员拜访客户次数",
+   "formula": null,
+   "alias": "数据源：新智能",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-29",
+   "name": "面谈次数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "次",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "同业/准增员面谈次数",
+   "formula": null,
+   "alias": "数据源：外挂系统",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-30",
+   "name": "参会率",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "%",
+   "aggregate": "AVG",
+   "aggregateLabel": "平均值",
+   "definition": "实际参会人数/应参会人数",
+   "formula": "参会人数 / 应参会人数",
+   "alias": "与出勤率易混，按场景区分",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-31",
+   "name": "客户数量",
+   "kind": "原子",
+   "category": "人数类",
+   "domains": [
+    "人数类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "方案期间内新增/服务客户数（按客户号去重）",
+   "formula": null,
+   "alias": "台账16类目标指标之一；区别于“客户注册数”",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-13",
+     "dimension": "客户／准客户",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-32",
+   "name": "客户注册数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "完成新华瑞/新华尊注册、资格函签署、保单体检的客户数",
+   "formula": null,
+   "alias": "项目类型为维度",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-33",
+   "name": "工具征订量",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "份",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "业务员工具征订数量",
+   "formula": null,
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-34",
+   "name": "继续率",
+   "kind": "派生",
+   "category": "继续率类",
+   "domains": [
+    "继续率类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "续收保费/应收保费，按保单年度口径",
+   "formula": "续期保费 / 应收保费",
+   "alias": "含13个月继续率、当月继续率、最终月继续率、在职单继续率",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "Q-01",
+     "dimension": "继续率",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-35",
+   "name": "收费率",
+   "kind": "派生",
+   "category": "收费率类",
+   "domains": [
+    "收费率类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "已收/应收，按应收日期归月",
+   "formula": "实收保费 / 应收保费",
+   "alias": "收展渠道考核主指标",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-36",
+   "name": "退保率",
+   "kind": "派生",
+   "category": "继续率类",
+   "domains": [
+    "继续率类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "退保件数或保费/承保件数或保费",
+   "formula": "退保件数或保费 / 承保件数或保费",
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "Q-01",
+     "dimension": "继续率",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-37",
+   "name": "未收回保费",
+   "kind": "原子",
+   "category": "继续率类",
+   "domains": [
+    "继续率类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "应收未收的续期保费",
+   "formula": null,
+   "alias": "二次最终月未收回保费",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "Q-01",
+     "dimension": "继续率",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-38",
+   "name": "管理收入",
+   "kind": "派生",
+   "category": "佣金类",
+   "domains": [
+    "佣金类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "主管管理津贴+中支主任津贴+基本法增员奖",
+   "formula": "管理津贴 + 中支主任津贴 + 基本法增员奖",
+   "alias": "含管佣、主任津贴、增员奖（构成项为维度）",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-39",
+   "name": "达成率",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "实际达成/目标值",
+   "formula": "实际达成 / 目标值",
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-40",
+   "name": "排名位次",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "名",
+   "aggregate": "MIN",
+   "aggregateLabel": "最小值",
+   "definition": "按指定业绩值的排名",
+   "formula": "排名（指定业绩值）",
+   "alias": "银代/团险排位赛常用，含保底奖",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-42",
+   "name": "人均产能",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "元",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "FYC或保费/人力",
+   "formula": "FYC 或保费 / 人力",
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-43",
+   "name": "新人绩优率",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "新人绩优人力/新人基数",
+   "formula": "新人绩优人力 / 新人基数",
+   "alias": null,
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-44",
+   "name": "课时",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "课时",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "岗前班/衔训班授课课时",
+   "formula": null,
+   "alias": "授课津贴按课时计价",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-45",
+   "name": "净增保费",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "本期保费合计减上年同期同期间保费合计的差额（净增长额）",
+   "formula": "本期保费合计 - 上年同期同期间保费合计",
+   "alias": "学平险方案以“净增长保费”设获奖门槛与排名依据；与“保费同比增速”配对使用",
+   "note": null,
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-46",
+   "name": "同比增速",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "（本期保费−上年同期同期间保费）/上年同期同期间保费",
+   "formula": "(本期保费 - 上年同期) / 上年同期",
+   "alias": "学平险以“同比增长10%”为准入门槛；与净增保费同时构成获奖条件",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-47",
+   "name": "活动率",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "活动人力（当期有承保保单的人数）/规模人力",
+   "formula": "活动人力 / 规模人力",
+   "alias": "内蒙古按营业区、营业部、总监逐级计算；与“出勤率”“参会率”三率分立",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-48",
+   "name": "开单人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "当期有承保保单的人数，按保单归人计数",
+   "formula": "按人员去重计数（有承保保单）",
+   "alias": "银代/团险无FYC口径时替代“举绩人力”；湖北写“大单获取人力”“参会新人”",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-49",
+   "name": "应发奖励金额",
+   "kind": "派生",
+   "category": "佣金类",
+   "domains": [
+    "佣金类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按方案规则算出的应发奖励合计＝现金奖励＋费用奖励（中支费用），与基本法“管理收入”分账",
+   "formula": "现金奖励 + 费用奖励",
+   "alias": "湖北核对表末列“合计”；兑现时需拆“现金／费用”两账，故不并入管理收入",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-50",
+   "name": "出勤天数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类",
+    "组织类"
+   ],
+   "unit": "天",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "方案期内实际出勤天数（当日有打卡即计，含晨夕会与活动打卡），对应出勤率为实出勤天数÷法定工作日（含调休）",
+   "formula": null,
+   "alias": "出勤达标天数＝实际出勤天数≥ROUNDUP(应出勤天数×门槛)，新人门槛60%、非新人40%；与“出勤人力”（人数）分列，不合并",
+   "note": null,
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-51",
+   "name": "卓越人才",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "系统标签为卓越人才、且行为达标的在册营销员人数",
+   "formula": "对标签为卓越人才的人员计数",
+   "alias": "卓越人力、卓越新人",
+   "note": "标签人力，不按 FYC 算；准入见 B-47 阈值，行为达标按月判定",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-52",
+   "name": "创业人才",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "系统标签为创业人才的在册营销员人数",
+   "formula": "对标签为创业人才的人员计数",
+   "alias": "创业人力、创业新人",
+   "note": "与卓越人才同一套行为要求，准入与津贴区间不同（P044／P045）",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-53",
+   "name": "家办合伙人",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "达成家办合伙人等级（储备／正式）的营销员人数",
+   "formula": "对达到家办合伙人等级的人员计数",
+   "alias": "家办、储备合伙人",
+   "note": "达成储备及以上后月度访量门槛降为 15 访",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-54",
+   "name": "平均在岗人力",
+   "kind": "派生",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "AVG",
+   "aggregateLabel": "平均值",
+   "definition": "考核期内各月在岗人数的算术平均值",
+   "formula": "平均值（各月在岗人数）",
+   "alias": "月均在岗、平均在册",
+   "note": "分母型指标，用于人均产能／人均价保；不是某一时点人数",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-55",
+   "name": "参会人数",
+   "kind": "原子",
+   "category": "人力类",
+   "domains": [
+    "人力类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "当月实际参会（早夕会／大早会）的营销员人数",
+   "formula": null,
+   "alias": "参会人力、参会达标人数",
+   "note": "参会率＝参会人数÷应参会人数；与出勤天数分开统计",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-56",
+   "name": "网点数",
+   "kind": "派生",
+   "category": "组织类",
+   "domains": [
+    "组织类"
+   ],
+   "unit": "个",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "银行网点（银行＋区域）中达标的网点个数",
+   "formula": "对达标网点计数",
+   "alias": "网点、达标网点、举绩网点",
+   "note": "网点粒度＝银行＋区域，如「工行（全市）」「农行（缙云）」；达标靠阈值判",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "R-04b",
+     "dimension": "营业组",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-57",
+   "name": "客户积累数",
+   "kind": "原子",
+   "category": "人数类",
+   "domains": [
+    "人数类"
+   ],
+   "unit": "人",
+   "aggregate": "COUNT",
+   "aggregateLabel": "计数",
+   "definition": "方案期内新增的客户名单条数（按客户号去重）",
+   "formula": null,
+   "alias": "客户积累、获取客户、准客户",
+   "note": "「获取」环节口径；面谈、到场分别由 IDX-31、IDX-26 承载",
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-13",
+     "dimension": "客户／准客户",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-58",
+   "name": "税前总收入",
+   "kind": "派生",
+   "category": "佣金类",
+   "domains": [
+    "佣金类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "当月税前应发合计（佣金＋津贴＋奖励＋基本法利益）",
+   "formula": "佣金 + 津贴 + 奖励 + 基本法利益",
+   "alias": "税前应发合计、月收入",
+   "note": "税前未扣个税与社保；与「税后到手」区分",
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-59",
+   "name": "津贴金额",
+   "kind": "原子",
+   "category": "佣金类",
+   "domains": [
+    "佣金类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按政策核定的月度津贴金额",
+   "formula": null,
+   "alias": "创业津贴、卓越津贴、发展津贴",
+   "note": "按人核定，与税前总收入择高发放",
+   "perf": false,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-60",
+   "name": "考核保费",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按考核折算规则折算后的保费",
+   "formula": "按考核折算规则折算后的保费",
+   "alias": "折标保费、考核保费",
+   "note": "折算系数见 P048（个销团／微店 1.0、和家通宝 0.5、学平险 0）",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-61",
+   "name": "应收保费",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按应收日期归月的续期应收保费",
+   "formula": null,
+   "alias": "本月应收、应收",
+   "note": "收费率分母",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "续期"
+    }
+   ]
+  },
+  {
+   "id": "IDX-62",
+   "name": "实收保费",
+   "kind": "原子",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "按实收日期归月的续期实收保费",
+   "formula": null,
+   "alias": "本月实收、实收",
+   "note": "收费率分子",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "续期"
+    }
+   ]
+  },
+  {
+   "id": "IDX-64",
+   "name": "单件期交保费",
+   "kind": "派生",
+   "category": "保费类",
+   "domains": [
+    "保费类"
+   ],
+   "unit": "元",
+   "aggregate": "SUM",
+   "aggregateLabel": "求和",
+   "definition": "单张保单主险的首年期交保费（按件计），缴费年期可切",
+   "formula": "单张保单主险首年期交保费",
+   "alias": "单件FYP、单件期交、件均期交",
+   "note": "与 IDX-01 首年期交保费同源，差别是统计单位：IDX-01 是合计，本本体按「一件」算；同类多件合并规则见 A-11",
+   "perf": true,
+   "slices": [
+    {
+     "code": "P-06",
+     "dimension": "产品",
+     "role": "可选"
+    },
+    {
+     "code": "P-01",
+     "dimension": "险种",
+     "role": "可选"
+    },
+    {
+     "code": "P-02",
+     "dimension": "险种类型",
+     "role": "可选"
+    },
+    {
+     "code": "P-03",
+     "dimension": "主附险",
+     "role": "可选"
+    },
+    {
+     "code": "P-04",
+     "dimension": "保障期限",
+     "role": "可选"
+    },
+    {
+     "code": "P-05",
+     "dimension": "缴费年期",
+     "role": "可选"
+    },
+    {
+     "code": "P-07",
+     "dimension": "新单／续期／复效",
+     "role": "定义内含（不可再配）",
+     "fixed": "新单"
+    }
+   ]
+  },
+  {
+   "id": "IDX-65",
+   "name": "达标人力",
+   "kind": "派生",
+   "category": "人力类",
+   "unit": "人",
+   "aggregate": "COUNT DISTINCT",
+   "aggregateLabel": "去重计数",
+   "definition": "统计范围内判定指标达到达标阈值的人数；判定指标与阈值在指标参数中设定",
+   "formula": "按人员去重计数（判定指标≥达标阈值）",
+   "alias": "5万P人力、万P人力、达鑫人力（非 FYC 口径时）",
+   "note": "用于以 FYC 以外的指标判定达标人数，如“个人首年期交保费≥5万元的人数”；以 FYC 判定的用合格人力、绩优人力",
+   "domains": [
+    "人力类"
+   ],
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  },
+  {
+   "id": "IDX-66",
+   "name": "出勤率",
+   "kind": "派生",
+   "category": "人力类",
+   "unit": "%",
+   "aggregate": "RATIO",
+   "aggregateLabel": "比率",
+   "definition": "实际出勤天数 / 应出勤天数（法定工作日含调休），按基本法出勤口径统计个人出勤率",
+   "formula": "出勤天数 / 应出勤天数",
+   "alias": "出勤要求、个人出勤率",
+   "note": "常用作享受前提，如新人≥60%、非新人≥40%；与参会率口径不同",
+   "domains": [
+    "人力类"
+   ],
+   "perf": false,
+   "slices": [
+    {
+     "code": "O-04",
+     "dimension": "职级",
+     "role": "可选"
+    },
+    {
+     "code": "O-08",
+     "dimension": "团队",
+     "role": "可选"
+    },
+    {
+     "code": "O-10",
+     "dimension": "绩优／荣誉／聘才身份",
+     "role": "可选"
+    }
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "D04-01",
+   "name": "回执日期与承保日期的间隔（天）",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "required": false,
+   "note": "校验回执时效。承保 5 月 1 日、回执 5 月 8 日→间隔 7 天，筛“≤7”即计入",
+   "landing": "由源系统数据计算：两日期相减",
+   "sourceField": "ADS_IPAP_IDL_AGT_POLICY_PREM.cust_sgn_dt、ADS_IPAP_IDL_AGT_POLICY_PREM.ins_type_insr_dt",
+   "dataStatus": "mapped",
+   "stdName": "回执日期与承保日期的间隔（天）",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-02",
+   "name": "产品",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "健康无忧",
+     "label": "健康无忧"
+    },
+    {
+     "value": "多倍保",
+     "label": "多倍保"
+    },
+    {
+     "value": "天利",
+     "label": "天利"
+    },
+    {
+     "value": "宏愿人生",
+     "label": "宏愿人生"
+    },
+    {
+     "value": "宏泰世家",
+     "label": "宏泰世家"
+    },
+    {
+     "value": "宏禧来",
+     "label": "宏禧来"
+    },
+    {
+     "value": "尊悦",
+     "label": "尊悦"
+    },
+    {
+     "value": "康健吉顺",
+     "label": "康健吉顺"
+    },
+    {
+     "value": "康爱",
+     "label": "康爱"
+    },
+    {
+     "value": "畅行万里",
+     "label": "畅行万里"
+    },
+    {
+     "value": "盛世安盈",
+     "label": "盛世安盈"
+    },
+    {
+     "value": "盛世荣耀",
+     "label": "盛世荣耀"
+    },
+    {
+     "value": "稳系列",
+     "label": "稳系列"
+    },
+    {
+     "value": "美满",
+     "label": "美满"
+    },
+    {
+     "value": "荣耀世家",
+     "label": "荣耀世家"
+    },
+    {
+     "value": "荣耀臻享",
+     "label": "荣耀臻享"
+    },
+    {
+     "value": "荣耀鑫享",
+     "label": "荣耀鑫享"
+    },
+    {
+     "value": "金利",
+     "label": "金利"
+    },
+    {
+     "value": "金悦",
+     "label": "金悦"
+    },
+    {
+     "value": "金福满堂",
+     "label": "金福满堂"
+    },
+    {
+     "value": "金镶玉",
+     "label": "金镶玉"
+    },
+    {
+     "value": "鑫享人生",
+     "label": "鑫享人生"
+    },
+    {
+     "value": "鑫满盈",
+     "label": "鑫满盈"
+    },
+    {
+     "value": "其他",
+     "label": "其他"
+    },
+    {
+     "value": "福盛世家",
+     "label": "福盛世家"
+    },
+    {
+     "value": "建工险",
+     "label": "建工险"
+    },
+    {
+     "value": "惠民保",
+     "label": "惠民保"
+    },
+    {
+     "value": "学平险",
+     "label": "学平险"
+    },
+    {
+     "value": "优质774",
+     "label": "优质774"
+    },
+    {
+     "value": "臻XIN企福",
+     "label": "臻XIN企福"
+    },
+    {
+     "value": "卡单",
+     "label": "卡单"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "required": false,
+   "note": "产品范围以计划代码为准，不按产品名称筛。只计 305 计划，填“305”即可",
+   "landing": "数据源未接入：仅有产品组合，无产品计划代码",
+   "sourceField": "ADS_IPAP_IDL_AGT_POLICY_PREM.prd_prfl",
+   "dataStatus": "gap",
+   "enumSource": "P-06",
+   "stdName": "产品计划代码",
+   "origin": "指标库枚举值 P-06"
+  },
+  {
+   "id": "D04-03",
+   "name": "险种",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "v3.5 健康无忧C款重大疾病保险",
+     "label": "v3.5 健康无忧C款重大疾病保险"
+    },
+    {
+     "value": "健康无忧A1款重大疾病保险",
+     "label": "健康无忧A1款重大疾病保险"
+    },
+    {
+     "value": "健康无忧A款重大疾病保险",
+     "label": "健康无忧A款重大疾病保险"
+    },
+    {
+     "value": "健康无忧B款两全保险",
+     "label": "健康无忧B款两全保险"
+    },
+    {
+     "value": "健康无忧C5款重大疾病保险",
+     "label": "健康无忧C5款重大疾病保险"
+    },
+    {
+     "value": "健康无忧C6款重大疾病保险",
+     "label": "健康无忧C6款重大疾病保险"
+    },
+    {
+     "value": "健康无忧D1款重大疾病保险",
+     "label": "健康无忧D1款重大疾病保险"
+    },
+    {
+     "value": "健康无忧D款重大疾病保险",
+     "label": "健康无忧D款重大疾病保险"
+    },
+    {
+     "value": "健康无忧卓越版重大疾病保险",
+     "label": "健康无忧卓越版重大疾病保险"
+    },
+    {
+     "value": "健康无忧智赢版重大疾病保险",
+     "label": "健康无忧智赢版重大疾病保险"
+    },
+    {
+     "value": "健康无忧重大疾病保险(C1款)",
+     "label": "健康无忧重大疾病保险(C1款)"
+    },
+    {
+     "value": "健康无忧重大疾病保险(C3款)",
+     "label": "健康无忧重大疾病保险(C3款)"
+    },
+    {
+     "value": "健康无忧重大疾病保险(专享版)",
+     "label": "健康无忧重大疾病保险(专享版)"
+    },
+    {
+     "value": "健康无忧重大疾病保险(宜家版)",
+     "label": "健康无忧重大疾病保险(宜家版)"
+    },
+    {
+     "value": "健康无忧重大疾病保险(尊享版)",
+     "label": "健康无忧重大疾病保险(尊享版)"
+    },
+    {
+     "value": "健康无忧青少年两全保险(B款)",
+     "label": "健康无忧青少年两全保险(B款)"
+    },
+    {
+     "value": "健康无忧青少年重大疾病保险(A款)",
+     "label": "健康无忧青少年重大疾病保险(A款)"
+    },
+    {
+     "value": "健康无忧青少年重大疾病保险(C1款)",
+     "label": "健康无忧青少年重大疾病保险(C1款)"
+    },
+    {
+     "value": "健康无忧青少年重大疾病保险(C3款)",
+     "label": "健康无忧青少年重大疾病保险(C3款)"
+    },
+    {
+     "value": "健康无忧青少年重大疾病保险(尊享版)",
+     "label": "健康无忧青少年重大疾病保险(尊享版)"
+    },
+    {
+     "value": "附加健康无忧B款重大疾病保险",
+     "label": "附加健康无忧B款重大疾病保险"
+    },
+    {
+     "value": "附加健康无忧青少年重大疾病保险(B款)",
+     "label": "附加健康无忧青少年重大疾病保险(B款)"
+    },
+    {
+     "value": "555v4.0 多倍保障重大疾病保险",
+     "label": "555v4.0 多倍保障重大疾病保险"
+    },
+    {
+     "value": "556v3.5 多倍保障青少年重大疾病保险",
+     "label": "556v3.5 多倍保障青少年重大疾病保险"
+    },
+    {
+     "value": "健康多倍保庆典版重大疾病保险",
+     "label": "健康多倍保庆典版重大疾病保险"
+    },
+    {
+     "value": "多倍保障少儿重大疾病保险(庆典版)",
+     "label": "多倍保障少儿重大疾病保险(庆典版)"
+    },
+    {
+     "value": "多倍保障少儿重大疾病保险(智享版)",
+     "label": "多倍保障少儿重大疾病保险(智享版)"
+    },
+    {
+     "value": "多倍保障少儿重大疾病保险(智赢版)",
+     "label": "多倍保障少儿重大疾病保险(智赢版)"
+    },
+    {
+     "value": "多倍保障少儿重大疾病保险(超越版)",
+     "label": "多倍保障少儿重大疾病保险(超越版)"
+    },
+    {
+     "value": "多倍保障重大疾病保险",
+     "label": "多倍保障重大疾病保险"
+    },
+    {
+     "value": "多倍保障重大疾病保险(A1款)",
+     "label": "多倍保障重大疾病保险(A1款)"
+    },
+    {
+     "value": "多倍保障重大疾病保险(庆典版)",
+     "label": "多倍保障重大疾病保险(庆典版)"
+    },
+    {
+     "value": "多倍保障重大疾病保险(智享版)",
+     "label": "多倍保障重大疾病保险(智享版)"
+    },
+    {
+     "value": "多倍保障重大疾病保险(智赢版)",
+     "label": "多倍保障重大疾病保险(智赢版)"
+    },
+    {
+     "value": "多倍保障重大疾病保险(超越版)",
+     "label": "多倍保障重大疾病保险(超越版)"
+    },
+    {
+     "value": "多倍保障青少年重大疾病保险",
+     "label": "多倍保障青少年重大疾病保险"
+    },
+    {
+     "value": "多倍保障青少年重大疾病保险(A1款)",
+     "label": "多倍保障青少年重大疾病保险(A1款)"
+    },
+    {
+     "value": "天利年金保险(万能型)",
+     "label": "天利年金保险(万能型)"
+    },
+    {
+     "value": "鑫天利养老年金保险(万能型)",
+     "label": "鑫天利养老年金保险(万能型)"
+    },
+    {
+     "value": "鑫天利卓越版养老年金保险(万能型)",
+     "label": "鑫天利卓越版养老年金保险(万能型)"
+    },
+    {
+     "value": "宏愿人生养老年金保险(分红型)",
+     "label": "宏愿人生养老年金保险(分红型)"
+    },
+    {
+     "value": "宏泰世家终身寿险(分红型)",
+     "label": "宏泰世家终身寿险(分红型)"
+    },
+    {
+     "value": "宏禧来两全保险(分红型)",
+     "label": "宏禧来两全保险(分红型)"
+    },
+    {
+     "value": "新华尊悦年金保险(分红型)",
+     "label": "新华尊悦年金保险(分红型)"
+    },
+    {
+     "value": "新华尊悦终身年金保险(分红型)",
+     "label": "新华尊悦终身年金保险(分红型)"
+    },
+    {
+     "value": "附加住院尊悦医疗保险(费率可调)",
+     "label": "附加住院尊悦医疗保险(费率可调)"
+    },
+    {
+     "value": "康健吉顺A 款防癌疾病保险",
+     "label": "康健吉顺A 款防癌疾病保险"
+    },
+    {
+     "value": "康健吉顺A款防癌疾病保险",
+     "label": "康健吉顺A款防癌疾病保险"
+    },
+    {
+     "value": "康健吉顺B款恶性肿瘤疾病保险",
+     "label": "康健吉顺B款恶性肿瘤疾病保险"
+    },
+    {
+     "value": "康健吉顺定期防癌疾病保险",
+     "label": "康健吉顺定期防癌疾病保险"
+    },
+    {
+     "value": "康健吉顺恶性肿瘤疾病保险(卓越版)",
+     "label": "康健吉顺恶性肿瘤疾病保险(卓越版)"
+    },
+    {
+     "value": "康健吉顺恶性肿瘤疾病保险(智赢版)",
+     "label": "康健吉顺恶性肿瘤疾病保险(智赢版)"
+    },
+    {
+     "value": "康健吉顺恶性肿瘤疾病保险(超越版)",
+     "label": "康健吉顺恶性肿瘤疾病保险(超越版)"
+    },
+    {
+     "value": "康爱卫士恶性肿瘤疾病保险",
+     "label": "康爱卫士恶性肿瘤疾病保险"
+    },
+    {
+     "value": "康爱无忧A款恶性肿瘤疾病保险",
+     "label": "康爱无忧A款恶性肿瘤疾病保险"
+    },
+    {
+     "value": "康爱无忧两全保险",
+     "label": "康爱无忧两全保险"
+    },
+    {
+     "value": "康爱无忧二代防癌疾病保险",
+     "label": "康爱无忧二代防癌疾病保险"
+    },
+    {
+     "value": "康爱无忧重度恶性肿瘤疾病保险",
+     "label": "康爱无忧重度恶性肿瘤疾病保险"
+    },
+    {
+     "value": "畅行万里两全保险",
+     "label": "畅行万里两全保险"
+    },
+    {
+     "value": "畅行万里智赢版两全保险",
+     "label": "畅行万里智赢版两全保险"
+    },
+    {
+     "value": "畅行万里臻享版两全保险",
+     "label": "畅行万里臻享版两全保险"
+    },
+    {
+     "value": "盛世安盈养老年金保险(分红型)",
+     "label": "盛世安盈养老年金保险(分红型)"
+    },
+    {
+     "value": "盛世安盈卓越版养老年金保险",
+     "label": "盛世安盈卓越版养老年金保险"
+    },
+    {
+     "value": "盛世安盈卓越版养老年金保险(分红型)",
+     "label": "盛世安盈卓越版养老年金保险(分红型)"
+    },
+    {
+     "value": "盛世荣耀卓越版终身寿险(分红型)",
+     "label": "盛世荣耀卓越版终身寿险(分红型)"
+    },
+    {
+     "value": "盛世荣耀庆典版终身寿险",
+     "label": "盛世荣耀庆典版终身寿险"
+    },
+    {
+     "value": "盛世荣耀庆典版终身寿险(分红型)",
+     "label": "盛世荣耀庆典版终身寿险(分红型)"
+    },
+    {
+     "value": "盛世荣耀智赢版终身寿险(分红型)",
+     "label": "盛世荣耀智赢版终身寿险(分红型)"
+    },
+    {
+     "value": "盛世荣耀盈家版终身寿险",
+     "label": "盛世荣耀盈家版终身寿险"
+    },
+    {
+     "value": "盛世荣耀盈家版终身寿险(分红型)",
+     "label": "盛世荣耀盈家版终身寿险(分红型)"
+    },
+    {
+     "value": "盛世荣耀终身寿险(分红型)",
+     "label": "盛世荣耀终身寿险(分红型)"
+    },
+    {
+     "value": "稳得盈两全保险(分红型)",
+     "label": "稳得盈两全保险(分红型)"
+    },
+    {
+     "value": "盛世美满两全保险",
+     "label": "盛世美满两全保险"
+    },
+    {
+     "value": "盛世美满两全保险(分红型)",
+     "label": "盛世美满两全保险(分红型)"
+    },
+    {
+     "value": "美满人生保险",
+     "label": "美满人生保险"
+    },
+    {
+     "value": "美满优选A款两全保险",
+     "label": "美满优选A款两全保险"
+    },
+    {
+     "value": "美满优选两全保险",
+     "label": "美满优选两全保险"
+    },
+    {
+     "value": "荣耀世家终身寿险(分红型)",
+     "label": "荣耀世家终身寿险(分红型)"
+    },
+    {
+     "value": "盛世荣耀臻享版终身寿险",
+     "label": "盛世荣耀臻享版终身寿险"
+    },
+    {
+     "value": "盛世荣耀臻享版终身寿险(分红型)",
+     "label": "盛世荣耀臻享版终身寿险(分红型)"
+    },
+    {
+     "value": "荣耀鑫享庆典版终身寿险",
+     "label": "荣耀鑫享庆典版终身寿险"
+    },
+    {
+     "value": "荣耀鑫享智享版终身寿险",
+     "label": "荣耀鑫享智享版终身寿险"
+    },
+    {
+     "value": "荣耀鑫享智赢版终身寿险",
+     "label": "荣耀鑫享智赢版终身寿险"
+    },
+    {
+     "value": "荣耀鑫享终身寿险",
+     "label": "荣耀鑫享终身寿险"
+    },
+    {
+     "value": "荣耀鑫享赢家版终身寿险",
+     "label": "荣耀鑫享赢家版终身寿险"
+    },
+    {
+     "value": "金利优享终身寿险(万能型)",
+     "label": "金利优享终身寿险(万能型)"
+    },
+    {
+     "value": "金利瑞享终身寿险(万能型)",
+     "label": "金利瑞享终身寿险(万能型)"
+    },
+    {
+     "value": "金利稳盈终身寿险(万能型)",
+     "label": "金利稳盈终身寿险(万能型)"
+    },
+    {
+     "value": "金利终身寿险(万能型)",
+     "label": "金利终身寿险(万能型)"
+    },
+    {
+     "value": "鑫金利卓越版终身寿险(万能型)",
+     "label": "鑫金利卓越版终身寿险(万能型)"
+    },
+    {
+     "value": "鑫金利终身寿险(万能型)",
+     "label": "鑫金利终身寿险(万能型)"
+    },
+    {
+     "value": "尊佑金悦庆典版养老年金保险",
+     "label": "尊佑金悦庆典版养老年金保险"
+    },
+    {
+     "value": "金悦优选A款养老年金保险",
+     "label": "金悦优选A款养老年金保险"
+    },
+    {
+     "value": "金悦优选养老年金保险",
+     "label": "金悦优选养老年金保险"
+    },
+    {
+     "value": "金悦优选卓越版养老年金保险",
+     "label": "金悦优选卓越版养老年金保险"
+    },
+    {
+     "value": "金悦优选庆典版养老年金保险",
+     "label": "金悦优选庆典版养老年金保险"
+    },
+    {
+     "value": "金福满堂养老年金",
+     "label": "金福满堂养老年金"
+    },
+    {
+     "value": "金福满堂养老年金保险",
+     "label": "金福满堂养老年金保险"
+    },
+    {
+     "value": "附加金福满堂重大疾病保险",
+     "label": "附加金福满堂重大疾病保险"
+    },
+    {
+     "value": "金镶玉年金保险",
+     "label": "金镶玉年金保险"
+    },
+    {
+     "value": "金镶玉年金保险(分红型)",
+     "label": "金镶玉年金保险(分红型)"
+    },
+    {
+     "value": "鑫享人生添翼版养老年金保险",
+     "label": "鑫享人生添翼版养老年金保险"
+    },
+    {
+     "value": "鑫满盈两全保险",
+     "label": "鑫满盈两全保险"
+    },
+    {
+     "value": "135定期寿险(A款)",
+     "label": "135定期寿险(A款)"
+    },
+    {
+     "value": "136定期寿险(B款)",
+     "label": "136定期寿险(B款)"
+    },
+    {
+     "value": "137万年青终身寿险",
+     "label": "137万年青终身寿险"
+    },
+    {
+     "value": "167附加定期寿险",
+     "label": "167附加定期寿险"
+    },
+    {
+     "value": "225人身保险附加住院补贴保险",
+     "label": "225人身保险附加住院补贴保险"
+    },
+    {
+     "value": "264附加意外伤害医疗保险",
+     "label": "264附加意外伤害医疗保险"
+    },
+    {
+     "value": "294附加提前给付C款重大疾病保险",
+     "label": "294附加提前给付C款重大疾病保险"
+    },
+    {
+     "value": "325人身意外伤害保险(附加险)",
+     "label": "325人身意外伤害保险(附加险)"
+    },
+    {
+     "value": "611吉庆有余两全保险(A款)(分红型)",
+     "label": "611吉庆有余两全保险(A款)(分红型)"
+    },
+    {
+     "value": "616福如东海A款终身寿险(分红型)",
+     "label": "616福如东海A款终身寿险(分红型)"
+    },
+    {
+     "value": "623福如东海C款终身寿险(分红型)",
+     "label": "623福如东海C款终身寿险(分红型)"
+    },
+    {
+     "value": "634富贵人生两全保险(A款)(分红型)",
+     "label": "634富贵人生两全保险(A款)(分红型)"
+    },
+    {
+     "value": "636吉利相伴A款两全保险(分红型)",
+     "label": "636吉利相伴A款两全保险(分红型)"
+    },
+    {
+     "value": "641幸福年年A款两全保险(分红型)",
+     "label": "641幸福年年A款两全保险(分红型)"
+    },
+    {
+     "value": "647v2.5吉星高照C款两全保险(分红型)",
+     "label": "647v2.5吉星高照C款两全保险(分红型)"
+    },
+    {
+     "value": "6521v2.5 尊享人生年金保险(分红型)",
+     "label": "6521v2.5 尊享人生年金保险(分红型)"
+    },
+    {
+     "value": "652v2.5 尊享人生年金保险(分红型)",
+     "label": "652v2.5 尊享人生年金保险(分红型)"
+    },
+    {
+     "value": "717住院费用医疗保险(2007)(附)",
+     "label": "717住院费用医疗保险(2007)(附)"
+    },
+    {
+     "value": "718住院补贴医疗保险(2007)(附)",
+     "label": "718住院补贴医疗保险(2007)(附)"
+    },
+    {
+     "value": "726附加住院费用A款医疗保险",
+     "label": "726附加住院费用A款医疗保险"
+    },
+    {
+     "value": "727附加住院费用B款医疗保险",
+     "label": "727附加住院费用B款医疗保险"
+    },
+    {
+     "value": "817多倍新守护少儿重大疾病保险",
+     "label": "817多倍新守护少儿重大疾病保险"
+    },
+    {
+     "value": "825多倍领航重大疾病保险(少儿版)",
+     "label": "825多倍领航重大疾病保险(少儿版)"
+    },
+    {
+     "value": "826健康惠享重大疾病保险",
+     "label": "826健康惠享重大疾病保险"
+    },
+    {
+     "value": "V2.5 美利金生终身年金保险(分红型)",
+     "label": "V2.5 美利金生终身年金保险(分红型)"
+    },
+    {
+     "value": "V3.5 金彩一生终身年金保险",
+     "label": "V3.5 金彩一生终身年金保险"
+    },
+    {
+     "value": "i他男性特定疾病保险",
+     "label": "i他男性特定疾病保险"
+    },
+    {
+     "value": "i她A款女性特定疾病保险",
+     "label": "i她A款女性特定疾病保险"
+    },
+    {
+     "value": "i宝少儿特定疾病保险",
+     "label": "i宝少儿特定疾病保险"
+    },
+    {
+     "value": "个人(2014)意外伤害保险",
+     "label": "个人(2014)意外伤害保险"
+    },
+    {
+     "value": "个人住院医疗保险",
+     "label": "个人住院医疗保险"
+    },
+    {
+     "value": "乐途无忧两全保险",
+     "label": "乐途无忧两全保险"
+    },
+    {
+     "value": "乡村振兴综合意外伤害保险",
+     "label": "乡村振兴综合意外伤害保险"
+    },
+    {
+     "value": "住院补贴医疗保险(2007)",
+     "label": "住院补贴医疗保险(2007)"
+    },
+    {
+     "value": "住院费用医疗保险(2007)",
+     "label": "住院费用医疗保险(2007)"
+    },
+    {
+     "value": "健康新享重大疾病保险",
+     "label": "健康新享重大疾病保险"
+    },
+    {
+     "value": "健康福享重大疾病保险",
+     "label": "健康福享重大疾病保险"
+    },
+    {
+     "value": "健康福星增额(2014)重大疾病保险",
+     "label": "健康福星增额(2014)重大疾病保险"
+    },
+    {
+     "value": "出行无忧(乐享版)",
+     "label": "出行无忧(乐享版)"
+    },
+    {
+     "value": "出行无忧(尊享版)",
+     "label": "出行无忧(尊享版)"
+    },
+    {
+     "value": "出行无忧(畅享版)",
+     "label": "出行无忧(畅享版)"
+    },
+    {
+     "value": "医药无忧医疗保险",
+     "label": "医药无忧医疗保险"
+    },
+    {
+     "value": "华实人生终身年金保险",
+     "label": "华实人生终身年金保险"
+    },
+    {
+     "value": "卓越优选专属商业养老保险",
+     "label": "卓越优选专属商业养老保险"
+    },
+    {
+     "value": "吉祥如意A款两全保险(分红型)",
+     "label": "吉祥如意A款两全保险(分红型)"
+    },
+    {
+     "value": "吉祥至尊两全保险(分红型)",
+     "label": "吉祥至尊两全保险(分红型)"
+    },
+    {
+     "value": "多倍新守护重大疾病保险",
+     "label": "多倍新守护重大疾病保险"
+    },
+    {
+     "value": "多倍领航少儿重大疾病保险(赢家版)",
+     "label": "多倍领航少儿重大疾病保险(赢家版)"
+    },
+    {
+     "value": "多倍领航重大疾病保险",
+     "label": "多倍领航重大疾病保险"
+    },
+    {
+     "value": "多倍领航重大疾病保险(赢家版)",
+     "label": "多倍领航重大疾病保险(赢家版)"
+    },
+    {
+     "value": "安享人生即期养老年金保险",
+     "label": "安享人生即期养老年金保险"
+    },
+    {
+     "value": "安康保",
+     "label": "安康保"
+    },
+    {
+     "value": "安心保",
+     "label": "安心保"
+    },
+    {
+     "value": "安心保臻选版定期重大疾病保险",
+     "label": "安心保臻选版定期重大疾病保险"
+    },
+    {
+     "value": "安心保重大疾病保险",
+     "label": "安心保重大疾病保险"
+    },
+    {
+     "value": "安欣意外伤害保险",
+     "label": "安欣意外伤害保险"
+    },
+    {
+     "value": "安立宝少儿重大疾病保险",
+     "label": "安立宝少儿重大疾病保险"
+    },
+    {
+     "value": "安途保",
+     "label": "安途保"
+    },
+    {
+     "value": "安鑫优选终身护理保险",
+     "label": "安鑫优选终身护理保险"
+    },
+    {
+     "value": "宜家保",
+     "label": "宜家保"
+    },
+    {
+     "value": "富享金生终身年金保险",
+     "label": "富享金生终身年金保险"
+    },
+    {
+     "value": "尊佑荣耀终身寿险(分红型)",
+     "label": "尊佑荣耀终身寿险(分红型)"
+    },
+    {
+     "value": "尊逸人生养老年金保险",
+     "label": "尊逸人生养老年金保险"
+    },
+    {
+     "value": "小金刚少儿意外伤害保险",
+     "label": "小金刚少儿意外伤害保险"
+    },
+    {
+     "value": "岁岁安鑫年金保险",
+     "label": "岁岁安鑫年金保险"
+    },
+    {
+     "value": "康乐无忧两全保险",
+     "label": "康乐无忧两全保险"
+    },
+    {
+     "value": "康健华尊医疗保险(费率可调)",
+     "label": "康健华尊医疗保险(费率可调)"
+    },
+    {
+     "value": "康健华瑞终身重大疾病保险",
+     "label": "康健华瑞终身重大疾病保险"
+    },
+    {
+     "value": "康健华贵A款医疗保险",
+     "label": "康健华贵A款医疗保险"
+    },
+    {
+     "value": "康健华贵B款医疗保险",
+     "label": "康健华贵B款医疗保险"
+    },
+    {
+     "value": "康健无忧两全保险",
+     "label": "康健无忧两全保险"
+    },
+    {
+     "value": "康健无忧重大疾病保险(C 款)",
+     "label": "康健无忧重大疾病保险(C 款)"
+    },
+    {
+     "value": "康健无忧青少年重大疾病保险(C 款)",
+     "label": "康健无忧青少年重大疾病保险(C 款)"
+    },
+    {
+     "value": "康健荣尊定期防癌疾病保险",
+     "label": "康健荣尊定期防癌疾病保险"
+    },
+    {
+     "value": "康健长乐中老年癌症医疗保险",
+     "label": "康健长乐中老年癌症医疗保险"
+    },
+    {
+     "value": "康健长佑长期医疗保险(费率可调)",
+     "label": "康健长佑长期医疗保险(费率可调)"
+    },
+    {
+     "value": "康健长青防癌疾病保险",
+     "label": "康健长青防癌疾病保险"
+    },
+    {
+     "value": "康寿长乐养老年金保险",
+     "label": "康寿长乐养老年金保险"
+    },
+    {
+     "value": "康护无忧护理保险",
+     "label": "康护无忧护理保险"
+    },
+    {
+     "value": "惠享未来终身年金保险",
+     "label": "惠享未来终身年金保险"
+    },
+    {
+     "value": "惠加保A1款特定疾病保险",
+     "label": "惠加保A1款特定疾病保险"
+    },
+    {
+     "value": "惠康优选医疗保险",
+     "label": "惠康优选医疗保险"
+    },
+    {
+     "value": "惠添富年金保险",
+     "label": "惠添富年金保险"
+    },
+    {
+     "value": "惠满金生养老年金保险",
+     "label": "惠满金生养老年金保险"
+    },
+    {
+     "value": "惠金享年金保险",
+     "label": "惠金享年金保险"
+    },
+    {
+     "value": "惠金生年金保险",
+     "label": "惠金生年金保险"
+    },
+    {
+     "value": "惠鑫享年金保险",
+     "label": "惠鑫享年金保险"
+    },
+    {
+     "value": "成长阳光少儿教育年金保险(分红型)",
+     "label": "成长阳光少儿教育年金保险(分红型)"
+    },
+    {
+     "value": "新华惠康终身防癌疾病保险",
+     "label": "新华惠康终身防癌疾病保险"
+    },
+    {
+     "value": "未来星少儿两全保险",
+     "label": "未来星少儿两全保险"
+    },
+    {
+     "value": "未来星臻享版少儿两全保险",
+     "label": "未来星臻享版少儿两全保险"
+    },
+    {
+     "value": "特定细胞免疫疗法医疗保险",
+     "label": "特定细胞免疫疗法医疗保险"
+    },
+    {
+     "value": "特药无忧药品费用医疗保险",
+     "label": "特药无忧药品费用医疗保险"
+    },
+    {
+     "value": "珍守护卓越版定期寿险",
+     "label": "珍守护卓越版定期寿险"
+    },
+    {
+     "value": "珍守护定期寿险",
+     "label": "珍守护定期寿险"
+    },
+    {
+     "value": "珍守护智享版定期寿险",
+     "label": "珍守护智享版定期寿险"
+    },
+    {
+     "value": "畅安公共交通工具A款意外伤害保险",
+     "label": "畅安公共交通工具A款意外伤害保险"
+    },
+    {
+     "value": "畅行无忧A款两全保险",
+     "label": "畅行无忧A款两全保险"
+    },
+    {
+     "value": "疫苗守护医疗意外保险",
+     "label": "疫苗守护医疗意外保险"
+    },
+    {
+     "value": "盛世恒盈年金保险(分红型)",
+     "label": "盛世恒盈年金保险(分红型)"
+    },
+    {
+     "value": "祥佑定期寿险",
+     "label": "祥佑定期寿险"
+    },
+    {
+     "value": "祥和万家两全保险(分红型)",
+     "label": "祥和万家两全保险(分红型)"
+    },
+    {
+     "value": "福享金生A款终身年金保险(分红型)",
+     "label": "福享金生A款终身年金保险(分红型)"
+    },
+    {
+     "value": "福享金生终身年金保险(分红型)",
+     "label": "福享金生终身年金保险(分红型)"
+    },
+    {
+     "value": "美利金生A款终身年金保险(分红型)",
+     "label": "美利金生A款终身年金保险(分红型)"
+    },
+    {
+     "value": "臻佑世家智赢版终身寿险",
+     "label": "臻佑世家智赢版终身寿险"
+    },
+    {
+     "value": "臻佑世家终身寿险",
+     "label": "臻佑世家终身寿险"
+    },
+    {
+     "value": "臻佑世家终身寿险(分红型)",
+     "label": "臻佑世家终身寿险(分红型)"
+    },
+    {
+     "value": "荣耀终身寿险",
+     "label": "荣耀终身寿险"
+    },
+    {
+     "value": "裕享未来终身年金保险",
+     "label": "裕享未来终身年金保险"
+    },
+    {
+     "value": "裕如意年金保险",
+     "label": "裕如意年金保险"
+    },
+    {
+     "value": "裕如意智赢版年金保险",
+     "label": "裕如意智赢版年金保险"
+    },
+    {
+     "value": "裕满堂养老年金保险",
+     "label": "裕满堂养老年金保险"
+    },
+    {
+     "value": "金色阳光少儿两全保险",
+     "label": "金色阳光少儿两全保险"
+    },
+    {
+     "value": "鑫享万家年金保险",
+     "label": "鑫享万家年金保险"
+    },
+    {
+     "value": "鑫悦万家年金保险",
+     "label": "鑫悦万家年金保险"
+    },
+    {
+     "value": "鑫荣耀终身寿险",
+     "label": "鑫荣耀终身寿险"
+    },
+    {
+     "value": "锦绣前程少儿教育年金保险",
+     "label": "锦绣前程少儿教育年金保险"
+    },
+    {
+     "value": "长相护长期护理保险",
+     "label": "长相护长期护理保险"
+    },
+    {
+     "value": "附加(2014)A款意外伤害医疗保险",
+     "label": "附加(2014)A款意外伤害医疗保险"
+    },
+    {
+     "value": "附加(2014)B款意外伤害医疗保险",
+     "label": "附加(2014)B款意外伤害医疗保险"
+    },
+    {
+     "value": "附加08定期重大疾病保险",
+     "label": "附加08定期重大疾病保险"
+    },
+    {
+     "value": "附加09终身重大疾病保险",
+     "label": "附加09终身重大疾病保险"
+    },
+    {
+     "value": "附加2016住院费用医疗保险(A款)",
+     "label": "附加2016住院费用医疗保险(A款)"
+    },
+    {
+     "value": "附加2016住院费用医疗保险(B款)",
+     "label": "附加2016住院费用医疗保险(B款)"
+    },
+    {
+     "value": "附加2016门急诊费用医疗保险(A款)",
+     "label": "附加2016门急诊费用医疗保险(A款)"
+    },
+    {
+     "value": "附加2016门急诊费用医疗保险(B款)",
+     "label": "附加2016门急诊费用医疗保险(B款)"
+    },
+    {
+     "value": "附加个人(2014)意外伤害保险",
+     "label": "附加个人(2014)意外伤害保险"
+    },
+    {
+     "value": "附加个人意外伤害保险",
+     "label": "附加个人意外伤害保险"
+    },
+    {
+     "value": "附加住院安心医疗保险(费率可调)",
+     "label": "附加住院安心医疗保险(费率可调)"
+    },
+    {
+     "value": "附加住院无忧医疗保险",
+     "label": "附加住院无忧医疗保险"
+    },
+    {
+     "value": "附加住院津贴医疗保险",
+     "label": "附加住院津贴医疗保险"
+    },
+    {
+     "value": "附加住院补贴A款医疗保险",
+     "label": "附加住院补贴A款医疗保险"
+    },
+    {
+     "value": "附加安心重大疾病保险",
+     "label": "附加安心重大疾病保险"
+    },
+    {
+     "value": "附加安欣意外伤害医疗保险",
+     "label": "附加安欣意外伤害医疗保险"
+    },
+    {
+     "value": "附加小金刚少儿意外伤害医疗保险",
+     "label": "附加小金刚少儿意外伤害医疗保险"
+    },
+    {
+     "value": "附加少儿定期寿险",
+     "label": "附加少儿定期寿险"
+    },
+    {
+     "value": "附加康乐无忧重大疾病保险",
+     "label": "附加康乐无忧重大疾病保险"
+    },
+    {
+     "value": "附加康健华安意外伤害医疗保险",
+     "label": "附加康健华安意外伤害医疗保险"
+    },
+    {
+     "value": "附加康健无忧重大疾病保险",
+     "label": "附加康健无忧重大疾病保险"
+    },
+    {
+     "value": "附加康健长安意外伤害保险",
+     "label": "附加康健长安意外伤害保险"
+    },
+    {
+     "value": "附加康健长安意外伤害医疗保险",
+     "label": "附加康健长安意外伤害医疗保险"
+    },
+    {
+     "value": "附加心脑血管重症监护津贴医疗保险",
+     "label": "附加心脑血管重症监护津贴医疗保险"
+    },
+    {
+     "value": "附加恶性肿瘤A款疾病保险",
+     "label": "附加恶性肿瘤A款疾病保险"
+    },
+    {
+     "value": "附加恶性肿瘤疾病保险",
+     "label": "附加恶性肿瘤疾病保险"
+    },
+    {
+     "value": "附加惠加保女性优享特定疾病保险",
+     "label": "附加惠加保女性优享特定疾病保险"
+    },
+    {
+     "value": "附加惠加保特定疾病保险",
+     "label": "附加惠加保特定疾病保险"
+    },
+    {
+     "value": "附加意外伤害保险",
+     "label": "附加意外伤害保险"
+    },
+    {
+     "value": "附加意外伤害医疗保险",
+     "label": "附加意外伤害医疗保险"
+    },
+    {
+     "value": "附加投保人豁免保费A款定期寿险",
+     "label": "附加投保人豁免保费A款定期寿险"
+    },
+    {
+     "value": "附加投保人豁免保费重大疾病保险",
+     "label": "附加投保人豁免保费重大疾病保险"
+    },
+    {
+     "value": "附加投保人豁免保费重大疾病保险(A款)",
+     "label": "附加投保人豁免保费重大疾病保险(A款)"
+    },
+    {
+     "value": "附加投保人豁免保费重大疾病保险(B款)",
+     "label": "附加投保人豁免保费重大疾病保险(B款)"
+    },
+    {
+     "value": "附加未来星少儿重大疾病保险",
+     "label": "附加未来星少儿重大疾病保险"
+    },
+    {
+     "value": "附加未来星臻享版少儿重大疾病保险",
+     "label": "附加未来星臻享版少儿重大疾病保险"
+    },
+    {
+     "value": "附加深造立业年金保险",
+     "label": "附加深造立业年金保险"
+    },
+    {
+     "value": "附加爱满分定期寿险",
+     "label": "附加爱满分定期寿险"
+    },
+    {
+     "value": "附加特定心脑血管疾病保险",
+     "label": "附加特定心脑血管疾病保险"
+    },
+    {
+     "value": "附加特定心脑血管疾病保险(A款)",
+     "label": "附加特定心脑血管疾病保险(A款)"
+    },
+    {
+     "value": "附加珍守护少儿定期寿险",
+     "label": "附加珍守护少儿定期寿险"
+    },
+    {
+     "value": "附加相伴无忧防癌疾病保险",
+     "label": "附加相伴无忧防癌疾病保险"
+    },
+    {
+     "value": "附加福享两全保险",
+     "label": "附加福享两全保险"
+    },
+    {
+     "value": "附加豁免保费轻中度疾病保险",
+     "label": "附加豁免保费轻中度疾病保险"
+    },
+    {
+     "value": "附加豁免保费重大疾病保险",
+     "label": "附加豁免保费重大疾病保险"
+    },
+    {
+     "value": "附加轻中度疾病保险",
+     "label": "附加轻中度疾病保险"
+    },
+    {
+     "value": "附加轻中度豁免保费疾病保险",
+     "label": "附加轻中度豁免保费疾病保险"
+    },
+    {
+     "value": "附加轻症豁免保费疾病保险",
+     "label": "附加轻症豁免保费疾病保险"
+    },
+    {
+     "value": "附加金满多两全保险",
+     "label": "附加金满多两全保险"
+    },
+    {
+     "value": "附加金色阳光少儿重大疾病保险",
+     "label": "附加金色阳光少儿重大疾病保险"
+    },
+    {
+     "value": "附加鑫满多两全保险",
+     "label": "附加鑫满多两全保险"
+    },
+    {
+     "value": "附加长相伴终身住院津贴医疗保险",
+     "label": "附加长相伴终身住院津贴医疗保险"
+    },
+    {
+     "value": "附加门急诊费用医疗保险",
+     "label": "附加门急诊费用医疗保险"
+    },
+    {
+     "value": "附加防癌疾病保险",
+     "label": "附加防癌疾病保险"
+    },
+    {
+     "value": "附加高额交通工具意外伤害保险",
+     "label": "附加高额交通工具意外伤害保险"
+    },
+    {
+     "value": "附加高额交通工具意外伤害保险产品",
+     "label": "附加高额交通工具意外伤害保险产品"
+    },
+    {
+     "value": "颐养金生终身年金保险",
+     "label": "颐养金生终身年金保险"
+    },
+    {
+     "value": "福盛世家终身寿险",
+     "label": "福盛世家终身寿险"
+    },
+    {
+     "value": "福盛世家添翼版终身寿险",
+     "label": "福盛世家添翼版终身寿险"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "required": false,
+   "note": "精确到险种。计 105A 及其后所有 105 开头险种→前缀“105”",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type",
+   "dataStatus": "mapped",
+   "enumSource": "P-01",
+   "stdName": "承保险种代码（四位）",
+   "origin": "指标库枚举值 P-01"
+  },
+  {
+   "id": "D04-04",
+   "name": "承保长短险标记",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "长险",
+     "label": "长险"
+    },
+    {
+     "value": "短险",
+     "label": "短险"
+    }
+   ],
+   "operators": [
+    "eq"
+   ],
+   "required": false,
+   "note": "按承保时标记判定，不按缴费年期反推。短险推动方案只计短险",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ls_ins_flag",
+   "dataStatus": "mapped",
+   "stdName": "承保长短险标记",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-05",
+   "name": "缴费年期（年数）",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "gt",
+    "lt",
+    "between",
+    "eq"
+   ],
+   "required": false,
+   "note": "填年数而非“十年期”文字；10 年交与十年期期交是同一口径。只计 10 年及以上：条件填“≥10”，命中 10、20 年期；趸交因记 1 被排除",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.pay_fee_y_perd",
+   "dataStatus": "mapped",
+   "stdName": "交费期间（年）",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-06",
+   "name": "险种类型",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "健康险",
+     "label": "健康险"
+    },
+    {
+     "value": "两全险",
+     "label": "两全险"
+    },
+    {
+     "value": "万能险",
+     "label": "万能险"
+    },
+    {
+     "value": "分红险",
+     "label": "分红险"
+    },
+    {
+     "value": "年金险",
+     "label": "年金险"
+    },
+    {
+     "value": "寿险",
+     "label": "寿险"
+    },
+    {
+     "value": "其他",
+     "label": "其他"
+    },
+    {
+     "value": "意外险",
+     "label": "意外险"
+    },
+    {
+     "value": "养老险",
+     "label": "养老险"
+    },
+    {
+     "value": "学平险",
+     "label": "学平险"
+    },
+    {
+     "value": "短期险",
+     "label": "短期险"
+    },
+    {
+     "value": "建筑工程意外险",
+     "label": "建筑工程意外险"
+    },
+    {
+     "value": "城市定制型医疗险",
+     "label": "城市定制型医疗险"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "required": false,
+   "note": "按险种类型筛，用于产品结构类方案。只计分红型，填“分红”",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type_main_clss、ADS_FDM_MDL_POL_PREM.ins_type_sub_cls",
+   "dataStatus": "mapped",
+   "enumSource": "P-02",
+   "stdName": "承保险种类型",
+   "origin": "指标库枚举值 P-02"
+  },
+  {
+   "id": "D04-07",
+   "name": "承保万能险",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "required": false,
+   "note": "万能险单独口径时使用。排除万能险：填“否”",
+   "landing": "部分数据已接入：按险种编码映射识别，无独立万能险标记",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type",
+   "dataStatus": "pending",
+   "stdName": "承保万能险",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-08",
+   "name": "承保日期",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between",
+    "eq"
+   ],
+   "required": true,
+   "note": "最常用的时间锚点，取保单承保日。方案期 10/1–12/31，填该区间",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type_insr_dt",
+   "dataStatus": "mapped",
+   "stdName": "承保日期",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-09",
+   "name": "生效年月",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "between",
+    "eq"
+   ],
+   "required": false,
+   "note": "按生效月切片，用于月度推动。10 月推动方案填 2026-10",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type_eff_dt",
+   "dataStatus": "mapped",
+   "stdName": "生效年月",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-10",
+   "name": "新单／续期／复效",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "新单",
+     "label": "新单"
+    },
+    {
+     "value": "续期",
+     "label": "续期"
+    },
+    {
+     "value": "复效",
+     "label": "复效"
+    },
+    {
+     "value": "续保",
+     "label": "续保"
+    }
+   ],
+   "operators": [
+    "ne",
+    "eq"
+   ],
+   "required": true,
+   "note": "决定基数是否含续期。只计新单，填“新单”；续期推动才计续期",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.biz_src",
+   "dataStatus": "mapped",
+   "enumSource": "P-07",
+   "stdName": "保单类型（新单/续期/复效）",
+   "origin": "指标库枚举值 P-07"
+  },
+  {
+   "id": "D04-11",
+   "name": "业务状态",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "有效",
+     "label": "有效"
+    },
+    {
+     "value": "失效",
+     "label": "失效"
+    },
+    {
+     "value": "终止",
+     "label": "终止"
+    },
+    {
+     "value": "回访成功",
+     "label": "回访成功"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "required": true,
+   "note": "回访成功常作为兑现前置条件。只计有效且回访成功",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.pol_sts",
+   "dataStatus": "mapped",
+   "stdName": "业务状态",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-12",
+   "name": "犹豫期撤单",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "required": true,
+   "note": "剔除犹豫期内撤单件。方案通常填“是（剔除）”",
+   "landing": "数据源未接入：无撤单日期，仅状态可辅助判断",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.pol_sts",
+   "dataStatus": "gap",
+   "stdName": "犹豫期撤单",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-13",
+   "name": "当月退保",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "required": true,
+   "note": "当月退保不计入基数。填“是（剔除）”",
+   "landing": "由源系统数据计算：状态+统计月判定",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.pol_sts、ADS_FDM_MDL_POL_PREM.sta_m",
+   "dataStatus": "mapped",
+   "stdName": "当月退保",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-14",
+   "name": "自保件",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "required": false,
+   "note": "营销员为本人或亲属投保。通常排除",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.self_flag",
+   "dataStatus": "mapped",
+   "stdName": "自保件",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-15",
+   "name": "互保件",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "required": false,
+   "note": "营销员之间相互投保冲量。通常排除",
+   "landing": "部分数据已接入：模型仅一个自/互保标志，互保需按规则区分",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.self_flag",
+   "dataStatus": "pending",
+   "stdName": "互保件",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-16",
+   "name": "保费规模区间",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "required": false,
+   "note": "单件或累计保费落区间才计入。只计单件 1 万以上：填“≥10000”",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.scale_prem",
+   "dataStatus": "mapped",
+   "stdName": "保费规模区间",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-17",
+   "name": "产品计入比例",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "eq"
+   ],
+   "required": false,
+   "note": "同一产品按比例折算计入基数。某产品只按 50% 计入，填 0.5",
+   "landing": "在方案内设置：计入比例为方案参数",
+   "sourceField": "—",
+   "dataStatus": "pending",
+   "stdName": "产品计入比例",
+   "origin": "标准维度库",
+   "retired": "conversion"
+  },
+  {
+   "id": "D04-18",
+   "name": "标准件折算版本",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "2024 版",
+     "label": "2024 版"
+    },
+    {
+     "value": "2025 版",
+     "label": "2025 版"
+    }
+   ],
+   "operators": [
+    "eq"
+   ],
+   "required": false,
+   "note": "版本不同则标准件数不同。2026 年方案应选 2025 版",
+   "landing": "数据源未接入：无标准件折算版本",
+   "sourceField": "—",
+   "dataStatus": "gap",
+   "stdName": "标准件折算版本",
+   "origin": "标准维度库",
+   "retired": "conversion"
+  },
+  {
+   "id": "D04-19",
+   "name": "承保时间窗（月）",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "lte",
+    "gt",
+    "between"
+   ],
+   "required": false,
+   "note": "近 N 月内承保才计入。只计近 3 个月：填 3",
+   "landing": "由源系统数据计算：与方案起止比较，起止自建",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.ins_type_insr_dt",
+   "dataStatus": "mapped",
+   "stdName": "承保时间窗（月）",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-20",
+   "name": "保单号",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "text",
+   "options": null,
+   "operators": [
+    "eq"
+   ],
+   "required": true,
+   "note": "件级唯一标识，用于去重与拆单判定；一单多险种时按保单号归并为 1 件。同一保单号下 2 个险种，件数计 1 件、保费按各自险种累加",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.policy_no",
+   "dataStatus": "mapped",
+   "stdName": "保单号",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-21",
+   "name": "客户回单日期",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "required": false,
+   "note": "客户签收口径，与公司回执日期分开；客户回单是兑现前置条件的方案用此项。只计 10 月客户回单：填 2026-10-01 至 2026-10-31",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_AGT_POLICY_PREM.cust_sgn_dt",
+   "dataStatus": "mapped",
+   "stdName": "客户回单日期",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-22",
+   "name": "回访成功日期",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "required": false,
+   "note": "回访成功的时点；比“业务状态=回访成功”更精确，可按月切片。只计 10 月回访成功件",
+   "landing": "数据源未接入：无回访结果日期",
+   "sourceField": "—",
+   "dataStatus": "gap",
+   "stdName": "回访成功日期",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-23",
+   "name": "质检通过时间",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "required": false,
+   "note": "质检通过的时点，作为兑现前置条件；未质检件不计。只计 9 月质检通过件",
+   "landing": "数据源未接入：无质检通过时间",
+   "sourceField": "—",
+   "dataStatus": "gap",
+   "stdName": "质检通过时间",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-24",
+   "name": "续期缴费年度",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between",
+    "eq"
+   ],
+   "required": false,
+   "note": "续期类方案筛“第几个保单年度”；新单方案不启用。续期推动只计第 2 保单年度：填 2",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.pol_anul",
+   "dataStatus": "mapped",
+   "stdName": "续期缴费年度",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-25",
+   "name": "打折情况",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "未打折",
+     "label": "未打折"
+    },
+    {
+     "value": "已打折",
+     "label": "已打折"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "required": false,
+   "note": "业绩是否打折计入；已打折件按折扣后金额计入基数。只计未打折件：填“未打折”",
+   "landing": "数据源未接入：无打折标识",
+   "sourceField": "—",
+   "dataStatus": "gap",
+   "stdName": "打折情况",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D04-26",
+   "name": "销售机构",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": null,
+   "operators": [
+    "notIn",
+    "in",
+    "contains"
+   ],
+   "required": false,
+   "note": "按机构范围筛保单归属，用于机构赛马或区域专项。只计武汉、孝感两地：填对应机构代码",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_AGT_POLICY_PREM.brch_co_cd、ADS_IPAP_IDL_AGT_POLICY_PREM.mkt_svc_dept_cd",
+   "dataStatus": "mapped",
+   "stdName": "销售机构",
+   "enumSource": "ORG-01",
+   "origin": "指标库枚举值 ORG-01"
+  },
+  {
+   "id": "D04-27",
+   "name": "期间基准类型",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "承保日",
+     "label": "承保日"
+    },
+    {
+     "value": "预收日",
+     "label": "预收日"
+    },
+    {
+     "value": "交易日",
+     "label": "交易日"
+    },
+    {
+     "value": "节点日",
+     "label": "节点日"
+    }
+   ],
+   "operators": [
+    "between",
+    "eq"
+   ],
+   "required": true,
+   "note": "决定按哪个日期切期间。6.30 前预收、承保在 7 月的方案须双基准：预收日≤6-30 且承保月＝7",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_POL_PREM.biz_occur_dt、ADS_FDM_MDL_POL_PREM.sta_m",
+   "dataStatus": "mapped",
+   "stdName": "期间基准类型",
+   "origin": "标准维度库",
+   "retired": "time"
+  },
+  {
+   "id": "D04-28",
+   "name": "主附险",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "主险",
+     "label": "主险"
+    },
+    {
+     "value": "附加险",
+     "label": "附加险"
+    },
+    {
+     "value": "主险含附加险",
+     "label": "主险含附加险"
+    },
+    {
+     "value": "必选主附险",
+     "label": "必选主附险"
+    }
+   ],
+   "operators": [
+    "in",
+    "notIn"
+   ],
+   "required": false,
+   "note": "按主险、附加险区分计入范围，如只计主险",
+   "landing": "源系统直接取数",
+   "sourceField": "—",
+   "dataStatus": "mapped",
+   "stdName": "主附险",
+   "enumSource": "P-03",
+   "origin": "指标库枚举值 P-03"
+  },
+  {
+   "id": "D04-29",
+   "name": "保障期限",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "1年及以内",
+     "label": "1年及以内"
+    },
+    {
+     "value": "定期",
+     "label": "定期"
+    },
+    {
+     "value": "终身",
+     "label": "终身"
+    },
+    {
+     "value": "一年期",
+     "label": "一年期"
+    },
+    {
+     "value": "十年期及以上",
+     "label": "十年期及以上"
+    }
+   ],
+   "operators": [
+    "in",
+    "notIn"
+   ],
+   "required": false,
+   "note": "按保障期限区分计入范围，如只计终身、十年期及以上",
+   "landing": "源系统直接取数",
+   "sourceField": "—",
+   "dataStatus": "mapped",
+   "stdName": "保障期限",
+   "enumSource": "P-04",
+   "origin": "指标库枚举值 P-04"
+  },
+  {
+   "id": "D04-30",
+   "name": "缴费年期",
+   "pool": "D04",
+   "group": "保单",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "趸交",
+     "label": "趸交"
+    },
+    {
+     "value": "3年交",
+     "label": "3年交"
+    },
+    {
+     "value": "5年交",
+     "label": "5年交"
+    },
+    {
+     "value": "10年交",
+     "label": "10年交"
+    },
+    {
+     "value": "15年交",
+     "label": "15年交"
+    },
+    {
+     "value": "20年交",
+     "label": "20年交"
+    },
+    {
+     "value": "5年交及以上",
+     "label": "5年交及以上"
+    },
+    {
+     "value": "10年交及以上",
+     "label": "10年交及以上"
+    },
+    {
+     "value": "非趸交",
+     "label": "非趸交"
+    }
+   ],
+   "operators": [
+    "in",
+    "notIn"
+   ],
+   "required": false,
+   "note": "按缴费年期档位选择；需要“≥N 年”这类范围时用“缴费年期（年数）”",
+   "landing": "源系统直接取数",
+   "sourceField": "—",
+   "dataStatus": "mapped",
+   "stdName": "缴费年期",
+   "enumSource": "P-05",
+   "origin": "指标库枚举值 P-05"
+  },
+  {
+   "id": "D05-01",
+   "name": "准增员_面谈时间",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "招募类方案筛选已面谈的准增员。10 月面谈的准增员计入当月招募口径",
+   "landing": "部分数据已接入：参训名单可识别准增员对象，无面谈时间",
+   "sourceField": "ADS_FDM_IDL_BUS_PRETRAIN_LIST.agent_cd",
+   "indicatorRef": "无（人员属性·面谈时间，不进指标字典）",
+   "dataStatus": "pending",
+   "stdName": "准增员_面谈时间",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-02",
+   "name": "准增员_缴费时间",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "准增员缴费时点，用于招聘成本归属期判定。缴费在本季度内即计入本季",
+   "landing": "数据源未接入：无准增员缴费记录",
+   "sourceField": "—",
+   "indicatorRef": "无（人员属性·缴费时间；平台缺口）",
+   "dataStatus": "gap",
+   "stdName": "准增员_缴费时间",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-03",
+   "name": "入司时间",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "新人、司龄类方案的核心时间锚点。只计 2026 年入司：填 2026-01-01 至 2026-12-31",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.ent_tm",
+   "indicatorRef": "无（人员属性·入司时间）",
+   "dataStatus": "mapped",
+   "stdName": "代理人入司时间",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-04",
+   "name": "职级",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "A101（试用/降级营销员）",
+     "label": "A101（试用/降级营销员）"
+    },
+    {
+     "value": "A102（降级营销员）",
+     "label": "A102（降级营销员）"
+    },
+    {
+     "value": "A103（正式营销员）",
+     "label": "A103（正式营销员）"
+    },
+    {
+     "value": "A104（客户经理）",
+     "label": "A104（客户经理）"
+    },
+    {
+     "value": "A105（高级客户经理）",
+     "label": "A105（高级客户经理）"
+    },
+    {
+     "value": "A106（资深客户经理）",
+     "label": "A106（资深客户经理）"
+    },
+    {
+     "value": "A201（业务主任）",
+     "label": "A201（业务主任）"
+    },
+    {
+     "value": "A202（高级业务主任）",
+     "label": "A202（高级业务主任）"
+    },
+    {
+     "value": "A203（资深业务主任）",
+     "label": "A203（资深业务主任）"
+    },
+    {
+     "value": "A301（营业部经理）",
+     "label": "A301（营业部经理）"
+    },
+    {
+     "value": "A302（高级营业部经理）",
+     "label": "A302（高级营业部经理）"
+    },
+    {
+     "value": "A303（资深营业部经理）",
+     "label": "A303（资深营业部经理）"
+    },
+    {
+     "value": "Z111（收展员）",
+     "label": "Z111（收展员）"
+    },
+    {
+     "value": "Z120（收展主任）",
+     "label": "Z120（收展主任）"
+    },
+    {
+     "value": "Z121（收展主管）",
+     "label": "Z121（收展主管）"
+    },
+    {
+     "value": "Z123（收展经理）",
+     "label": "Z123（收展经理）"
+    },
+    {
+     "value": "Z131（督管）",
+     "label": "Z131（督管）"
+    },
+    {
+     "value": "Z132（督管主管）",
+     "label": "Z132（督管主管）"
+    },
+    {
+     "value": "Z141（区总监）",
+     "label": "Z141（区总监）"
+    },
+    {
+     "value": "Z211（银代客户经理）",
+     "label": "Z211（银代客户经理）"
+    },
+    {
+     "value": "Z213（银代渠道经理）",
+     "label": "Z213（银代渠道经理）"
+    },
+    {
+     "value": "ZC（筹备（筹））",
+     "label": "ZC（筹备（筹））"
+    },
+    {
+     "value": "A110（高端绩优）",
+     "label": "A110（高端绩优）"
+    },
+    {
+     "value": "A111（持续绩优）",
+     "label": "A111（持续绩优）"
+    },
+    {
+     "value": "A310（资深总监）",
+     "label": "A310（资深总监）"
+    },
+    {
+     "value": "A304（资深营业部经理）",
+     "label": "A304（资深营业部经理）"
+    },
+    {
+     "value": "见习客户经理",
+     "label": "见习客户经理"
+    },
+    {
+     "value": "观察期客户经理",
+     "label": "观察期客户经理"
+    },
+    {
+     "value": "客户经理一级",
+     "label": "客户经理一级"
+    },
+    {
+     "value": "客户经理二级",
+     "label": "客户经理二级"
+    },
+    {
+     "value": "客户经理三级",
+     "label": "客户经理三级"
+    },
+    {
+     "value": "高级客户经理一级",
+     "label": "高级客户经理一级"
+    },
+    {
+     "value": "高级客户经理二级",
+     "label": "高级客户经理二级"
+    },
+    {
+     "value": "高级客户经理三级",
+     "label": "高级客户经理三级"
+    },
+    {
+     "value": "资深客户经理一级",
+     "label": "资深客户经理一级"
+    },
+    {
+     "value": "资深客户经理二级",
+     "label": "资深客户经理二级"
+    },
+    {
+     "value": "资深客户经理三级",
+     "label": "资深客户经理三级"
+    },
+    {
+     "value": "银代营业部经理",
+     "label": "银代营业部经理"
+    },
+    {
+     "value": "财富经理",
+     "label": "财富经理"
+    },
+    {
+     "value": "高级财富经理",
+     "label": "高级财富经理"
+    },
+    {
+     "value": "资深财富经理",
+     "label": "资深财富经理"
+    },
+    {
+     "value": "财富营业部经理",
+     "label": "财富营业部经理"
+    },
+    {
+     "value": "财富营业区总监",
+     "label": "财富营业区总监"
+    },
+    {
+     "value": "筹备财富营业区总监",
+     "label": "筹备财富营业区总监"
+    },
+    {
+     "value": "区总监助理",
+     "label": "区总监助理"
+    },
+    {
+     "value": "主管序列（A201 及以上）",
+     "label": "主管序列（A201 及以上）"
+    },
+    {
+     "value": "A103 及以上",
+     "label": "A103 及以上"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "按当前职级筛，取职级字典。只计 AS 及以上，填 AS、SZE0 等",
+   "landing": "源系统直接取数：职级码关联字典取名称",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.cur_rnk、ADS_FDM_IDL_PTY_AGENT_GRADE.rnk_nm",
+   "indicatorRef": "无（人员属性·职级码）",
+   "dataStatus": "mapped",
+   "enumSource": "O-04",
+   "stdName": "代理人当前职级",
+   "origin": "指标库枚举值 O-04"
+  },
+  {
+   "id": "D05-05",
+   "name": "年龄",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "年龄门槛类方案。只计 25–45 岁：填区间 25~45",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.age",
+   "indicatorRef": "无（人员属性·年龄）",
+   "dataStatus": "mapped",
+   "stdName": "代理人年龄",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-06",
+   "name": "学历",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "高中",
+     "label": "高中"
+    },
+    {
+     "value": "大专",
+     "label": "大专"
+    },
+    {
+     "value": "本科及以上",
+     "label": "本科及以上"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "学历门槛类引进方案。只计大专及以上",
+   "landing": "数据源未接入：代理人表无学历字段",
+   "sourceField": "—",
+   "indicatorRef": "无（人员属性·学历；平台缺口）",
+   "dataStatus": "gap",
+   "stdName": "代理人学历",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-07",
+   "name": "转正日期",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "转正类方案取转正时点。本季度转正即计入",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.regul_dt",
+   "indicatorRef": "无（人员属性·转正日期）；转正结果口径见 COND-06（条件·K2，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "代理人转正日期",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-08",
+   "name": "在职状态",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "在职",
+     "label": "在职"
+    },
+    {
+     "value": "离职",
+     "label": "离职"
+    },
+    {
+     "value": "待入司",
+     "label": "待入司"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": "兑现前必须为在职。只计在职",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.agent_sts",
+   "indicatorRef": "无（人员属性·在职状态）",
+   "dataStatus": "mapped",
+   "stdName": "在职状态",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-09",
+   "name": "签约类型",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "首次入司",
+     "label": "首次入司"
+    },
+    {
+     "value": "二次入司",
+     "label": "二次入司"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "二次入司人员常不享受新人奖。新人方案排除二次入司",
+   "landing": "部分数据已接入：状态可识别二次入司，细分类型缺",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.agent_sts",
+   "indicatorRef": "无（人员属性·入司类型）",
+   "dataStatus": "pending",
+   "stdName": "代理人再次入司类型",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-10",
+   "name": "推荐人增员时职级",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "A101（试用/降级营销员）",
+     "label": "A101（试用/降级营销员）"
+    },
+    {
+     "value": "A102（降级营销员）",
+     "label": "A102（降级营销员）"
+    },
+    {
+     "value": "A103（正式营销员）",
+     "label": "A103（正式营销员）"
+    },
+    {
+     "value": "A104（客户经理）",
+     "label": "A104（客户经理）"
+    },
+    {
+     "value": "A105（高级客户经理）",
+     "label": "A105（高级客户经理）"
+    },
+    {
+     "value": "A106（资深客户经理）",
+     "label": "A106（资深客户经理）"
+    },
+    {
+     "value": "A201（业务主任）",
+     "label": "A201（业务主任）"
+    },
+    {
+     "value": "A202（高级业务主任）",
+     "label": "A202（高级业务主任）"
+    },
+    {
+     "value": "A203（资深业务主任）",
+     "label": "A203（资深业务主任）"
+    },
+    {
+     "value": "A301（营业部经理）",
+     "label": "A301（营业部经理）"
+    },
+    {
+     "value": "A302（高级营业部经理）",
+     "label": "A302（高级营业部经理）"
+    },
+    {
+     "value": "A303（资深营业部经理）",
+     "label": "A303（资深营业部经理）"
+    },
+    {
+     "value": "Z111（收展员）",
+     "label": "Z111（收展员）"
+    },
+    {
+     "value": "Z120（收展主任）",
+     "label": "Z120（收展主任）"
+    },
+    {
+     "value": "Z121（收展主管）",
+     "label": "Z121（收展主管）"
+    },
+    {
+     "value": "Z123（收展经理）",
+     "label": "Z123（收展经理）"
+    },
+    {
+     "value": "Z131（督管）",
+     "label": "Z131（督管）"
+    },
+    {
+     "value": "Z132（督管主管）",
+     "label": "Z132（督管主管）"
+    },
+    {
+     "value": "Z141（区总监）",
+     "label": "Z141（区总监）"
+    },
+    {
+     "value": "Z211（银代客户经理）",
+     "label": "Z211（银代客户经理）"
+    },
+    {
+     "value": "Z213（银代渠道经理）",
+     "label": "Z213（银代渠道经理）"
+    },
+    {
+     "value": "ZC（筹备（筹））",
+     "label": "ZC（筹备（筹））"
+    },
+    {
+     "value": "A110（高端绩优）",
+     "label": "A110（高端绩优）"
+    },
+    {
+     "value": "A111（持续绩优）",
+     "label": "A111（持续绩优）"
+    },
+    {
+     "value": "A310（资深总监）",
+     "label": "A310（资深总监）"
+    },
+    {
+     "value": "A304（资深营业部经理）",
+     "label": "A304（资深营业部经理）"
+    },
+    {
+     "value": "见习客户经理",
+     "label": "见习客户经理"
+    },
+    {
+     "value": "观察期客户经理",
+     "label": "观察期客户经理"
+    },
+    {
+     "value": "客户经理一级",
+     "label": "客户经理一级"
+    },
+    {
+     "value": "客户经理二级",
+     "label": "客户经理二级"
+    },
+    {
+     "value": "客户经理三级",
+     "label": "客户经理三级"
+    },
+    {
+     "value": "高级客户经理一级",
+     "label": "高级客户经理一级"
+    },
+    {
+     "value": "高级客户经理二级",
+     "label": "高级客户经理二级"
+    },
+    {
+     "value": "高级客户经理三级",
+     "label": "高级客户经理三级"
+    },
+    {
+     "value": "资深客户经理一级",
+     "label": "资深客户经理一级"
+    },
+    {
+     "value": "资深客户经理二级",
+     "label": "资深客户经理二级"
+    },
+    {
+     "value": "资深客户经理三级",
+     "label": "资深客户经理三级"
+    },
+    {
+     "value": "银代营业部经理",
+     "label": "银代营业部经理"
+    },
+    {
+     "value": "财富经理",
+     "label": "财富经理"
+    },
+    {
+     "value": "高级财富经理",
+     "label": "高级财富经理"
+    },
+    {
+     "value": "资深财富经理",
+     "label": "资深财富经理"
+    },
+    {
+     "value": "财富营业部经理",
+     "label": "财富营业部经理"
+    },
+    {
+     "value": "财富营业区总监",
+     "label": "财富营业区总监"
+    },
+    {
+     "value": "筹备财富营业区总监",
+     "label": "筹备财富营业区总监"
+    },
+    {
+     "value": "区总监助理",
+     "label": "区总监助理"
+    },
+    {
+     "value": "主管序列（A201 及以上）",
+     "label": "主管序列（A201 及以上）"
+    },
+    {
+     "value": "A103 及以上",
+     "label": "A103 及以上"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "推荐人方案按“增员当时的职级”判资格。只计当时为 AS 的推荐人",
+   "landing": "数据源未接入：无推荐人关系表",
+   "sourceField": "—",
+   "indicatorRef": "无（关系属性·推荐人职级；需关系表）",
+   "dataStatus": "gap",
+   "enumSource": "O-04",
+   "stdName": "推荐人增员时职级",
+   "origin": "指标库枚举值 O-04"
+  },
+  {
+   "id": "D05-11",
+   "name": "推荐人当前职级",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "A101（试用/降级营销员）",
+     "label": "A101（试用/降级营销员）"
+    },
+    {
+     "value": "A102（降级营销员）",
+     "label": "A102（降级营销员）"
+    },
+    {
+     "value": "A103（正式营销员）",
+     "label": "A103（正式营销员）"
+    },
+    {
+     "value": "A104（客户经理）",
+     "label": "A104（客户经理）"
+    },
+    {
+     "value": "A105（高级客户经理）",
+     "label": "A105（高级客户经理）"
+    },
+    {
+     "value": "A106（资深客户经理）",
+     "label": "A106（资深客户经理）"
+    },
+    {
+     "value": "A201（业务主任）",
+     "label": "A201（业务主任）"
+    },
+    {
+     "value": "A202（高级业务主任）",
+     "label": "A202（高级业务主任）"
+    },
+    {
+     "value": "A203（资深业务主任）",
+     "label": "A203（资深业务主任）"
+    },
+    {
+     "value": "A301（营业部经理）",
+     "label": "A301（营业部经理）"
+    },
+    {
+     "value": "A302（高级营业部经理）",
+     "label": "A302（高级营业部经理）"
+    },
+    {
+     "value": "A303（资深营业部经理）",
+     "label": "A303（资深营业部经理）"
+    },
+    {
+     "value": "Z111（收展员）",
+     "label": "Z111（收展员）"
+    },
+    {
+     "value": "Z120（收展主任）",
+     "label": "Z120（收展主任）"
+    },
+    {
+     "value": "Z121（收展主管）",
+     "label": "Z121（收展主管）"
+    },
+    {
+     "value": "Z123（收展经理）",
+     "label": "Z123（收展经理）"
+    },
+    {
+     "value": "Z131（督管）",
+     "label": "Z131（督管）"
+    },
+    {
+     "value": "Z132（督管主管）",
+     "label": "Z132（督管主管）"
+    },
+    {
+     "value": "Z141（区总监）",
+     "label": "Z141（区总监）"
+    },
+    {
+     "value": "Z211（银代客户经理）",
+     "label": "Z211（银代客户经理）"
+    },
+    {
+     "value": "Z213（银代渠道经理）",
+     "label": "Z213（银代渠道经理）"
+    },
+    {
+     "value": "ZC（筹备（筹））",
+     "label": "ZC（筹备（筹））"
+    },
+    {
+     "value": "A110（高端绩优）",
+     "label": "A110（高端绩优）"
+    },
+    {
+     "value": "A111（持续绩优）",
+     "label": "A111（持续绩优）"
+    },
+    {
+     "value": "A310（资深总监）",
+     "label": "A310（资深总监）"
+    },
+    {
+     "value": "A304（资深营业部经理）",
+     "label": "A304（资深营业部经理）"
+    },
+    {
+     "value": "见习客户经理",
+     "label": "见习客户经理"
+    },
+    {
+     "value": "观察期客户经理",
+     "label": "观察期客户经理"
+    },
+    {
+     "value": "客户经理一级",
+     "label": "客户经理一级"
+    },
+    {
+     "value": "客户经理二级",
+     "label": "客户经理二级"
+    },
+    {
+     "value": "客户经理三级",
+     "label": "客户经理三级"
+    },
+    {
+     "value": "高级客户经理一级",
+     "label": "高级客户经理一级"
+    },
+    {
+     "value": "高级客户经理二级",
+     "label": "高级客户经理二级"
+    },
+    {
+     "value": "高级客户经理三级",
+     "label": "高级客户经理三级"
+    },
+    {
+     "value": "资深客户经理一级",
+     "label": "资深客户经理一级"
+    },
+    {
+     "value": "资深客户经理二级",
+     "label": "资深客户经理二级"
+    },
+    {
+     "value": "资深客户经理三级",
+     "label": "资深客户经理三级"
+    },
+    {
+     "value": "银代营业部经理",
+     "label": "银代营业部经理"
+    },
+    {
+     "value": "财富经理",
+     "label": "财富经理"
+    },
+    {
+     "value": "高级财富经理",
+     "label": "高级财富经理"
+    },
+    {
+     "value": "资深财富经理",
+     "label": "资深财富经理"
+    },
+    {
+     "value": "财富营业部经理",
+     "label": "财富营业部经理"
+    },
+    {
+     "value": "财富营业区总监",
+     "label": "财富营业区总监"
+    },
+    {
+     "value": "筹备财富营业区总监",
+     "label": "筹备财富营业区总监"
+    },
+    {
+     "value": "区总监助理",
+     "label": "区总监助理"
+    },
+    {
+     "value": "主管序列（A201 及以上）",
+     "label": "主管序列（A201 及以上）"
+    },
+    {
+     "value": "A103 及以上",
+     "label": "A103 及以上"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "按现职级判资格，与上一条二选一使用。主管育成方案用现职级",
+   "landing": "数据源未接入：无推荐人关系表",
+   "sourceField": "—",
+   "indicatorRef": "无（关系属性·推荐人现职级）",
+   "dataStatus": "gap",
+   "enumSource": "O-04",
+   "stdName": "推荐人当前职级",
+   "origin": "指标库枚举值 O-04"
+  },
+  {
+   "id": "D05-12",
+   "name": "推荐人入司日期",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "dateRange",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "推荐人司龄门槛。推荐人须入司满 12 个月",
+   "landing": "数据源未接入：无推荐人关系表",
+   "sourceField": "—",
+   "indicatorRef": "无（关系属性·推荐人司龄）",
+   "dataStatus": "gap",
+   "stdName": "推荐人入司日期",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-13",
+   "name": "代理人荣誉体系标识",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": null,
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": "荣誉体系类资格；取值以新华荣誉体系字典为准。只计星级会员，按字典值选中",
+   "landing": "部分数据已接入：有业务员星级，无荣誉体系标识",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.agent_star_cd",
+   "indicatorRef": "无（人员属性·荣誉标识）",
+   "dataStatus": "pending",
+   "stdName": "代理人荣誉体系标识",
+   "origin": "标准维度库",
+   "retired": "merged"
+  },
+  {
+   "id": "D05-14",
+   "name": "代理人聘才标识",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "是",
+     "label": "是"
+    },
+    {
+     "value": "否",
+     "label": "否"
+    }
+   ],
+   "operators": [
+    "eq"
+   ],
+   "note": "聘才计划人员单独口径。聘才专属方案填“是”",
+   "landing": "数据源未接入：无聘才标识",
+   "sourceField": "—",
+   "indicatorRef": "无（人员属性·聘才标识；平台缺口）",
+   "dataStatus": "gap",
+   "stdName": "代理人聘才标识",
+   "origin": "标准维度库",
+   "retired": "merged"
+  },
+  {
+   "id": "D05-15",
+   "name": "业务渠道",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "个险",
+     "label": "个险"
+    },
+    {
+     "value": "团险",
+     "label": "团险"
+    },
+    {
+     "value": "银代",
+     "label": "银代"
+    },
+    {
+     "value": "收展",
+     "label": "收展"
+    },
+    {
+     "value": "内勤",
+     "label": "内勤"
+    },
+    {
+     "value": "外勤",
+     "label": "外勤"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": "同一方案可能只覆盖特定渠道或外勤。只计个险外勤",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.chl_type、ADS_IPAP_IDL_PTY_AGENT.ctr_type",
+   "indicatorRef": "无（人员属性·渠道/内外勤）；渠道已作口径属性，见 03 表「渠道」列",
+   "dataStatus": "mapped",
+   "stdName": "业务渠道／内外勤标识",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-16",
+   "name": "司龄（月）",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lte",
+    "between"
+   ],
+   "note": "由入司日期推算，用于“满 N 月”门槛。入职满 6 个月：填 ≥6",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.svc_years、ADS_IPAP_IDL_PTY_AGENT_HIS.svc_years",
+   "indicatorRef": "无（人员属性·司龄）",
+   "dataStatus": "mapped",
+   "stdName": "司龄（月）",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-17",
+   "name": "考核等级／档位",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "A",
+     "label": "A"
+    },
+    {
+     "value": "B",
+     "label": "B"
+    },
+    {
+     "value": "C",
+     "label": "C"
+    },
+    {
+     "value": "D 或优秀",
+     "label": "D 或优秀"
+    },
+    {
+     "value": "合格",
+     "label": "合格"
+    }
+   ],
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "考核结果门槛。只计 A、B 档",
+   "landing": "数据源未接入：无考核等级字段",
+   "sourceField": "—",
+   "indicatorRef": "无（人员属性·考核等级）；其汇总口径见 IDX-14 合格人力（目标·K2，05 表）",
+   "dataStatus": "gap",
+   "stdName": "考核等级／档位",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-18",
+   "name": "历史期业绩门槛",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "gt"
+   ],
+   "note": "历史期业绩须达标才具资格。上季度 FYC≥1 万",
+   "landing": "由源系统数据计算：按历史期汇总",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.fyc_m_occur、ADS_FDM_MDL_AGENT_PREM.exam_val_m_occur",
+   "indicatorRef": "IDX-13 FYC（目标·K1，05 表）、IDX-07 考核价值（目标·K1，05 表）＋历史期口径",
+   "dataStatus": "mapped",
+   "stdName": "历史期业绩门槛",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-19",
+   "name": "主管管辖范围",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "text",
+   "options": null,
+   "operators": [
+    "contains"
+   ],
+   "note": "团队长方案按管辖范围归集。管辖营业组数≥2 个",
+   "landing": "源系统直接取数：主管管辖范围即其营业组",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.belg_grp",
+   "indicatorRef": "无（组织属性·管辖范围）",
+   "dataStatus": "mapped",
+   "stdName": "主管管辖范围",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-20",
+   "name": "增员关系成立",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "text",
+   "options": null,
+   "operators": [
+    "eq"
+   ],
+   "note": "校验推荐关系真实存在，防止串户。只有关系表内存在的才计入",
+   "landing": "数据源未接入：无增员关系成立记录",
+   "sourceField": "—",
+   "indicatorRef": "无指标；需增员关系表，COND-06 直增转正（条件·K2）依赖此表",
+   "dataStatus": "gap",
+   "stdName": "增员关系成立",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-21",
+   "name": "出勤要求",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "gt"
+   ],
+   "note": "基础管理类方案常用。当月出勤≥15 天",
+   "landing": "数据源未接入：无出勤数据",
+   "sourceField": "—",
+   "indicatorRef": "COND-01 出勤达标天数（条件·K3，05 表）＋PAR-07 参会率门槛、PAR-08 出勤天数（06 表）",
+   "dataStatus": "gap",
+   "stdName": "出勤要求",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-22",
+   "name": "参训要求",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "bool",
+   "options": null,
+   "operators": [
+    "isTrue",
+    "isFalse"
+   ],
+   "note": "培训类方案门槛。参训 1 次且结训",
+   "landing": "部分数据已接入：新人岗前培训有参训角色，其他班仅人数汇总",
+   "sourceField": "ADS_FDM_IDL_BUS_PRETRAIN_LIST.tran_role、ADS_FDM_IDL_BUS_PRETRAIN_LIST.ins_taff_legwk_flag、ADS_FDM_IDL_BUS_TRAIN_INFO.actl_legwk_agent_cnt",
+   "indicatorRef": "COND-05 结训人数（条件·K3，05 表；名单制）",
+   "dataStatus": "pending",
+   "stdName": "参训要求",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-23",
+   "name": "连续达标期数",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between",
+    "eq"
+   ],
+   "note": "跨月连续判定，用于“连二绩优”“连三绩优”“连续 N 月达标”类条款。判定窗口取方案期前 N 个基本法月，逐月比对同一人的达标结果，任一月断档即不成立。连二填 2、连三填 3；与单期业绩门槛（第 18 项）叠加使用，不能互相替代",
+   "landing": "部分数据已接入：按月多期自取可算连续期，无现成连续标记",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.sta_m",
+   "indicatorRef": "COND-02 达鑫按跨月派生（条件·K2，05 表）＋PAR-01 门槛、PAR-02 件数（06 表）",
+   "dataStatus": "pending",
+   "stdName": "连续达标期数",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-24",
+   "name": "兼职讲师星级",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "一星级",
+     "label": "一星级"
+    },
+    {
+     "value": "二星级",
+     "label": "二星级"
+    },
+    {
+     "value": "三星级",
+     "label": "三星级"
+    },
+    {
+     "value": "四星级",
+     "label": "四星级"
+    },
+    {
+     "value": "五星级",
+     "label": "五星级"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": null,
+   "landing": "数据源未接入：无兼职讲师星级",
+   "sourceField": "—",
+   "indicatorRef": "无（人员属性·讲师星级；平台缺口）",
+   "dataStatus": "gap",
+   "stdName": "兼职讲师星级",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-25",
+   "name": "绩优／荣誉／聘才身份",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "绩优",
+     "label": "绩优"
+    },
+    {
+     "value": "非绩优",
+     "label": "非绩优"
+    },
+    {
+     "value": "万C",
+     "label": "万C"
+    },
+    {
+     "value": "双鑫",
+     "label": "双鑫"
+    },
+    {
+     "value": "IDA",
+     "label": "IDA"
+    },
+    {
+     "value": "卓越人才",
+     "label": "卓越人才"
+    },
+    {
+     "value": "创业人才",
+     "label": "创业人才"
+    },
+    {
+     "value": "聘才",
+     "label": "聘才"
+    },
+    {
+     "value": "星耀荟",
+     "label": "星耀荟"
+    },
+    {
+     "value": "英才",
+     "label": "英才"
+    },
+    {
+     "value": "WLP",
+     "label": "WLP"
+    },
+    {
+     "value": "金标准",
+     "label": "金标准"
+    },
+    {
+     "value": "明星俱乐部会员",
+     "label": "明星俱乐部会员"
+    },
+    {
+     "value": "初级会员",
+     "label": "初级会员"
+    },
+    {
+     "value": "中级会员",
+     "label": "中级会员"
+    },
+    {
+     "value": "高级会员",
+     "label": "高级会员"
+    },
+    {
+     "value": "明星会员",
+     "label": "明星会员"
+    },
+    {
+     "value": "银星会员",
+     "label": "银星会员"
+    },
+    {
+     "value": "金星会员",
+     "label": "金星会员"
+    },
+    {
+     "value": "白金会员",
+     "label": "白金会员"
+    },
+    {
+     "value": "钻石会员",
+     "label": "钻石会员"
+    },
+    {
+     "value": "功勋会员",
+     "label": "功勋会员"
+    },
+    {
+     "value": "鑫星会员",
+     "label": "鑫星会员"
+    },
+    {
+     "value": "鑫耀（部组）会员",
+     "label": "鑫耀（部组）会员"
+    },
+    {
+     "value": "荣耀新华峰会会员",
+     "label": "荣耀新华峰会会员"
+    },
+    {
+     "value": "家办合伙人",
+     "label": "家办合伙人"
+    }
+   ],
+   "operators": [
+    "in",
+    "notIn"
+   ],
+   "note": null,
+   "landing": "源系统直接取数：人力类型配置标签：1 举绩／2 绩优／3 双鑫／4 万C",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.hr_type",
+   "indicatorRef": "IDX-09 绩优人力（目标·K2，05 表）＋PAR-03/04/05 绩优·双鑫·万C 门槛（06 表）",
+   "dataStatus": "mapped",
+   "enumSource": "O-10",
+   "stdName": "绩优身份标识",
+   "origin": "指标库枚举值 O-10"
+  },
+  {
+   "id": "D05-26",
+   "name": "资格人力标识",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01／02",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "资格人力",
+     "label": "资格人力"
+    },
+    {
+     "value": "非资格人力",
+     "label": "非资格人力"
+    },
+    {
+     "value": "六内新人",
+     "label": "六内新人"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": null,
+   "landing": "源系统直接取数：取人力类型，同 D05-25",
+   "sourceField": "ADS_FDM_MDL_AGENT_PREM.hr_type",
+   "indicatorRef": "IDX-14 合格人力（目标·K2，05 表）＋PAR-06 合格人力门槛（06 表）",
+   "dataStatus": "mapped",
+   "stdName": "资格人力标识",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-27",
+   "name": "对象资格条件",
+   "pool": "D05",
+   "group": "人员",
+   "objectCodes": "01、02",
+   "valueType": "multiEnum",
+   "options": null,
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": "兑现阶段再校验一次资格，离职或解约即停发。兑现时在职：填在职",
+   "landing": "在方案内设置：资格条件为方案组合配置",
+   "sourceField": "—",
+   "indicatorRef": "无（方案自建资格校验；兑现前再判一次）",
+   "dataStatus": "pending",
+   "stdName": "对象资格条件",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-28",
+   "name": "机构",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "multiEnum",
+   "options": null,
+   "operators": [
+    "notIn",
+    "in"
+   ],
+   "note": "指定参与机构范围，机构方案的必填项。只计武汉、孝感两地",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_ORG_CHL_IDX_MKT.brch_co",
+   "indicatorRef": "无（机构属性·机构代码）",
+   "dataStatus": "mapped",
+   "stdName": "机构代码",
+   "enumSource": "ORG-01",
+   "origin": "指标库枚举值 ORG-01"
+  },
+  {
+   "id": "D05-29",
+   "name": "机构层级",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "enum",
+   "options": [
+    {
+     "value": "分公司",
+     "label": "分公司"
+    },
+    {
+     "value": "中支",
+     "label": "中支"
+    },
+    {
+     "value": "服务部",
+     "label": "服务部"
+    },
+    {
+     "value": "营业部",
+     "label": "营业部"
+    }
+   ],
+   "operators": [
+    "in",
+    "eq"
+   ],
+   "note": "按机构层级筛；上级方案下拨时按层级落地。只计中支层级",
+   "landing": "源系统直接取数：1–4 级粒度",
+   "sourceField": "ADS_FDM_MDL_ORG_CHL_IDX_RPT_CFG.data_grlty、ADS_FDM_MDL_ORG_CHL_IDX_MKT.lvl4_org",
+   "indicatorRef": "无（机构属性·层级）",
+   "dataStatus": "mapped",
+   "stdName": "机构层级",
+   "origin": "标准维度库"
+  },
+  {
+   "id": "D05-30",
+   "name": "机构当期FYC",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between"
+   ],
+   "note": "机构业绩门槛，用于机构赛马。FYC≥5 万才有资格",
+   "landing": "由源系统数据计算：indc_cd=FYC 取值",
+   "sourceField": "ADS_FDM_MDL_ORG_CHL_IDX_MKT.indc_val",
+   "indicatorRef": "IDX-13 FYC（目标·K1，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构当期FYC",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-31",
+   "name": "机构当期期交保费",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between"
+   ],
+   "note": "机构保费门槛。期交保费≥100 万",
+   "landing": "由源系统数据计算：indc_cd=期交保费 取值",
+   "sourceField": "ADS_FDM_MDL_ORG_CHL_IDX_MKT.indc_val",
+   "indicatorRef": "IDX-01 首年期交（目标·K1，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构当期期交保费",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-32",
+   "name": "机构达成率",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "lt"
+   ],
+   "note": "机构考核结果门槛。达成率≥80%",
+   "landing": "部分数据已接入：实际取自平台，目标由方案自建",
+   "sourceField": "ADS_FDM_MDL_ORG_CHL_IDX_MKT.indc_val",
+   "indicatorRef": "无独立本体（实际÷目标派生）；评价口径近似 IND-BD-017（03 类）",
+   "dataStatus": "pending",
+   "stdName": "机构达成率",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-33",
+   "name": "机构有效人力",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between"
+   ],
+   "note": "机构人力门槛，决定活动类方案强度。有效人力≥50 人",
+   "landing": "由源系统数据计算：按 01 在职计数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.agent_sts",
+   "indicatorRef": "IDX-15 举绩人力（近似·K2，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构有效人力",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-34",
+   "name": "机构在册人力",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between"
+   ],
+   "note": "机构规模门槛。在册人力≥80 人",
+   "landing": "由源系统数据计算：在册计数",
+   "sourceField": "ADS_IPAP_IDL_PTY_AGENT.agent_cd",
+   "indicatorRef": "IDX-10 规模人力（目标·K2，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构在册人力",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-35",
+   "name": "机构活动客户数",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "gte",
+    "between"
+   ],
+   "note": "机构客户经营门槛。当月客户数≥100",
+   "landing": "源系统直接取数",
+   "sourceField": "ADS_FDM_MDL_CUST_EXP_PREM.join_psn_cnt_m",
+   "indicatorRef": "IDX-06 客户数量（目标·K3，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构活动客户数",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-36",
+   "name": "机构费用率",
+   "pool": "D05",
+   "group": "组织",
+   "objectCodes": "03",
+   "valueType": "number",
+   "options": null,
+   "operators": [
+    "lte",
+    "lt"
+   ],
+   "note": "成本门槛，费用率超出不给或降档。费用率≤8%",
+   "landing": "由源系统数据计算：费用／保费",
+   "sourceField": "ADS_FDM_MDL_AGENT_EXPENSE.fee_amt、ADS_FDM_MDL_AGENT_PREM.scale_prem_y_occur",
+   "indicatorRef": "不进计奖；评价口径近似 IND-BD-023（03 类，05 表）",
+   "dataStatus": "mapped",
+   "stdName": "机构费用率",
+   "origin": "标准维度库",
+   "retired": "indicator"
+  },
+  {
+   "id": "D05-37",
+   "name": "团队",
+   "pool": "D05",
+   "group": "人员",
+   "valueType": "multiEnum",
+   "options": [
+    {
+     "value": "营业组",
+     "label": "营业组"
+    },
+    {
+     "value": "直辖组",
+     "label": "直辖组"
+    },
+    {
+     "value": "育成组",
+     "label": "育成组"
+    },
+    {
+     "value": "营业部",
+     "label": "营业部"
+    },
+    {
+     "value": "主管管辖团队",
+     "label": "主管管辖团队"
+    },
+    {
+     "value": "1+N小组",
+     "label": "1+N小组"
+    },
+    {
+     "value": "营业区",
+     "label": "营业区"
+    },
+    {
+     "value": "银行网点",
+     "label": "银行网点"
+    }
+   ],
+   "operators": [
+    "in",
+    "notIn"
+   ],
+   "required": false,
+   "note": "人员所在团队的类型，如直辖组、育成组",
+   "landing": "源系统直接取数",
+   "sourceField": "—",
+   "dataStatus": "mapped",
+   "stdName": "团队",
+   "enumSource": "O-08",
+   "origin": "指标库枚举值 O-08"
+  }
+ ],
+ "orgs": [
+  "全国",
+  "北京分公司",
+  "上海分公司",
+  "天津分公司",
+  "重庆分公司",
+  "河北分公司",
+  "山西分公司",
+  "内蒙古分公司",
+  "辽宁分公司",
+  "吉林分公司",
+  "黑龙江分公司",
+  "江苏分公司",
+  "浙江分公司",
+  "安徽分公司",
+  "福建分公司",
+  "江西分公司",
+  "山东分公司",
+  "河南分公司",
+  "湖北分公司",
+  "湖南分公司",
+  "广东分公司",
+  "广西分公司",
+  "海南分公司",
+  "四川分公司",
+  "贵州分公司",
+  "云南分公司",
+  "陕西分公司",
+  "甘肃分公司",
+  "青海分公司",
+  "宁夏分公司",
+  "新疆分公司",
+  "大连分公司",
+  "青岛分公司",
+  "宁波分公司",
+  "厦门分公司",
+  "深圳分公司"
+ ]
+}
