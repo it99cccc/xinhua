@@ -1,3 +1,4 @@
+import { executionRoi, executionRule } from './executionRules';
 /** 待办与预警：由当前数据即时计算，不单独存储 */
 import { canReview } from './indicatorLib';
 import type { Scheme } from '@/types/scheme';
@@ -60,8 +61,11 @@ export function alertsOf(lc: LCState, schemes: Scheme[], u: User, today: string)
       const e = execOf(s, rt, today);
       const full = costAt(s, rt, s.basic.periodEnd!);
       if (full > rt.occupied) out.push({ key: `o-${s.id}`, level: 'high', kind: '执行', title: '全期应兑预计超出预算占用', desc: `${s.basic.name}：按当前进度全期应兑约 ${yuan(full)} 元，预算占用 ${yuan(rt.occupied)} 元`, link: `/archive/${s.id}?tab=exec`, schemeId: s.id });
-      else if (e.costRate - e.timeRate > cfg.costAhead) out.push({ key: `c-${s.id}`, level: 'mid', kind: '执行', title: '投入进度超前', desc: `${s.basic.name}：投入进度 ${pct(e.costRate)}，时间进度 ${pct(e.timeRate)}`, link: `/archive/${s.id}?tab=exec`, schemeId: s.id });
-      if (e.targetRate != null && e.timeRate > 0.2 && e.timeRate - e.targetRate > cfg.targetLag) out.push({ key: `t-${s.id}`, level: 'mid', kind: '执行', title: '目标达成进度滞后', desc: `${s.basic.name}：${e.targetLabel}达成 ${pct(e.targetRate)}，时间进度 ${pct(e.timeRate)}`, link: `/archive/${s.id}?tab=exec`, schemeId: s.id });
+      else if (e.costRate - e.timeRate > executionRule(lc, rt).costAhead) out.push({ key: `c-${s.id}`, level: 'mid', kind: '执行', title: '投入进度超前', desc: `${s.basic.name}：投入进度 ${pct(e.costRate)}，时间进度 ${pct(e.timeRate)}`, link: `/archive/${s.id}?tab=exec`, schemeId: s.id });
+      if (e.targetRate != null && e.timeRate > 0.2 && e.timeRate - e.targetRate > executionRule(lc, rt).targetLag) out.push({ key: `t-${s.id}`, level: 'mid', kind: '执行', title: '目标达成进度滞后', desc: `${s.basic.name}：${e.targetLabel}达成 ${pct(e.targetRate)}，时间进度 ${pct(e.timeRate)}`, link: `/archive/${s.id}?tab=exec`, schemeId: s.id });
+      const roi = executionRoi(lc, s, rt, today);
+      if (roi.deviation != null && roi.deviation < -roi.threshold) out.push({ key: `roi-${s.id}`, level: 'mid', kind: '执行', title: '投产比偏离', desc: `${s.basic.name}：实际投产比 ${roi.actual!.toFixed(2)}，基准 ${roi.baseline}，偏离 ${pct(roi.deviation)}（规则 v${roi.version}）`, link: `/archive/${s.id}?tab=exec&section=r`, schemeId: s.id });
+
       duePeriods(lc, s, today).filter((p) => !p.blocked && dayNum(today) - dayNum(p.end) > 10).forEach((p) => out.push({ key: `d-${s.id}-${p.label}`, level: 'mid', kind: '兑现', title: '兑现超期未发起', desc: `${s.basic.name}：${p.label} 统计期已结束 ${dayNum(today) - dayNum(p.end)} 天`, link: `/archive/${s.id}?tab=settle`, schemeId: s.id }));
     }
     if (s.status === 'settled') {

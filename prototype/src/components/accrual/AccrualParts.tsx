@@ -1,3 +1,4 @@
+import { AccrualExecution } from './AccrualExecution';
 /** 预提单的计提依据、冲回与计提、SAP 推送汇总、人工调整记录：月度预提页与预提单正文共用 */
 import { Table, Tag, Typography } from 'antd';
 import type { Doc, DocPayload } from '@/types/lifecycle';
@@ -14,7 +15,7 @@ const num: React.CSSProperties = { fontVariantNumeric: 'tabular-nums', whiteSpac
 const Amt = ({ v, strong, color }: { v: number | null | undefined; strong?: boolean; color?: string }) => <span style={{ ...num, fontWeight: strong ? 600 : undefined, color }}>{fmtYuan(v)}</span>;
 const Signed = ({ v }: { v: number }) => (v ? <span style={{ ...num, color: v < 0 ? '#dc2626' : '#d97706' }}>{v > 0 ? '+' : '−'}{fmtYuan(Math.abs(v))}</span> : <span style={{ color: '#c0c4cc' }}>—</span>);
 
-/** 全冲全提：冲回上月预提与本月计提成对列示 */
+/** 全冲全提：冲回上次有效预提与本批次计提成对列示 */
 export function PairBlock({ pair }: { pair: Pair }) {
   const Item = ({ sign, label, v, color, strong }: { sign?: string; label: string; v: number; color?: string; strong?: boolean }) => (
     <>
@@ -27,18 +28,18 @@ export function PairBlock({ pair }: { pair: Pair }) {
   );
   return (
     <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-      <Item label="冲回上月预提" v={-pair.reverse || 0} color={pair.reverse ? '#dc2626' : undefined} />
-      <Item sign="+" label="本月计提" v={pair.accrue} />
+      <Item label="冲回上次有效预提" v={-pair.reverse || 0} color={pair.reverse ? '#dc2626' : undefined} />
+      <Item sign="+" label="本批次计提" v={pair.accrue} />
       <Item sign="=" label="预提余额净变动" v={pair.net} strong color={pair.net < 0 ? '#dc2626' : undefined} />
     </div>
   );
 }
 
-/** 计提依据：每个子方案的预算占用、时间进度、累计应计、已兑现、系统计算、调整、本月计提、冲回上月 */
-export function BasisTable({ lines, month }: { lines: Line[]; month: string }) {
+/** 计提依据：每个子方案的预算占用、时间进度、累计应计、已兑现、系统计算、调整、本批次计提、冲回上月 */
+export function BasisTable({ lines, month, cutoff }: { lines: Line[]; month: string; cutoff?: string }) {
   const { lc } = useLC();
   const { schemes } = useStore();
-  const rows = basisRows(lc, schemes, lines, month);
+  const rows = basisRows(lc, schemes, lines, month, cutoff);
   const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((a, r) => a + f(r), 0);
   const snapshotTotal = (key: 'occupied' | 'due' | 'settled') => rows.some((r) => r[key] == null) ? null : sum((r) => r[key] ?? 0);
   return (
@@ -54,7 +55,7 @@ export function BasisTable({ lines, month }: { lines: Line[]; month: string }) {
         { title: '系统计算（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.line.calc} /> },
         { title: '人工调整（元）', width: 120, align: 'right', render: (_v, r) => <Signed v={r.manual} /> },
         ...(rows.some((r) => r.recheck) ? [{ title: '通过时核定（元）', width: 130, align: 'right' as const, render: (_v: unknown, r: (typeof rows)[number]) => <Signed v={r.recheck} /> }] : []),
-        { title: '本月计提（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.line.final} strong /> },
+        { title: '本批次计提（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.line.final} strong /> },
         { title: '冲回上月（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.line.prev} color={r.line.prev ? '#dc2626' : undefined} /> },
       ]}
       summary={() => (rows.length > 1 ? (
@@ -80,7 +81,7 @@ export function SapTable({ lines }: { lines: Line[] }) {
         { title: '成本中心', width: 170, render: (_v, r) => (r.costCenter === '未配置' ? <Typography.Text type="danger">未配置</Typography.Text> : r.costCenter) },
         { title: '归集子方案（个）', width: 120, align: 'right', dataIndex: 'schemes' },
         { title: '冲回上月（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.reverse} color={r.reverse ? '#dc2626' : undefined} /> },
-        { title: '本月计提（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.accrue} strong /> },
+        { title: '本批次计提（元）', width: 130, align: 'right', render: (_v, r) => <Amt v={r.accrue} strong /> },
       ]}
       summary={() => (rows.length > 1 ? (
         <Table.Summary.Row style={{ background: '#fafafa' }}>
@@ -126,11 +127,12 @@ export function AccrualDocExtra({ doc }: { doc: Doc }) {
   const month = doc.payload.month ?? '';
   return (
     <>
+      <AccrualExecution doc={doc} />
       <Section title="冲回与计提（全冲全提）">
         <PairBlock pair={pairOf(lines)} />
-        <Typography.Paragraph type="secondary" style={{ margin: '8px 0 0', fontSize: 12.5 }}>本月先全额冲回上月预提余额，再按截至 {month} 月末的未兑现应计金额全额计提；月内已兑现核销的部分在核销时已冲减预提余额，不再重复冲回。</Typography.Paragraph>
+        <Typography.Paragraph type="secondary" style={{ margin: '8px 0 0', fontSize: 12.5 }}>本批次先全额冲回上次有效预提余额，再按截至 {doc.payload.accrualCutoff ?? `${month} 月末`} 的未兑现应计金额全额计提；已兑现核销的部分在核销时已冲减预提余额，不再重复冲回。</Typography.Paragraph>
       </Section>
-      <Section title="计提依据" extra={<span className="muted">系统计算 = 累计应计 − 已兑现，且不超过未兑现占用</span>}><BasisTable lines={lines} month={month} /></Section>
+      <Section title="计提依据" extra={<span className="muted">系统计算 = 累计应计 − 已兑现，且不超过未兑现占用</span>}><BasisTable lines={lines} month={month} cutoff={doc.payload.accrualCutoff} /></Section>
       <Section title="SAP 推送汇总" extra={doc.payload.voucher && <Tag color="success" style={{ marginInlineEnd: 0 }}>SAP 凭证 {doc.payload.voucher}</Tag>}>
         <SapTable lines={lines} />
         <div style={{ marginTop: 8 }}><VoucherLine doc={doc} /></div>

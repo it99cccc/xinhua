@@ -1,3 +1,4 @@
+import { executionRoi, executionRule } from './executionRules';
 /**
  * 执行监控与预警：
  *  - 预警规则清单、预警事项（在 utils/insight.ts 的 alertsOf 基础上补充规则、对象、触发值与阈值、责任人）；
@@ -46,10 +47,10 @@ export function alertRules(cfg: Settings['alert']): AlertRule[] {
     { id: 'settleDue', name: '兑现超期未发起', kind: '兑现', level: 'mid', object: '子方案', cond: '统计期结束后未生成兑现单', threshold: `超过 ${SETTLE_DUE_DAYS} 天`, adjustable: false, notify: '方案负责人、财务审核岗', enabled: true },
     { id: 'approvalSlow', name: '审批停留超时', kind: '审批', level: 'mid', object: '单据', cond: '单据在当前审批环节的停留天数', threshold: `超过 ${cfg.approvalDays} 天`, adjustable: true, notify: '当前环节办理人、单据发起人', enabled: true },
     { id: 'evalDue', name: '结清后超期未评价', kind: '评价', level: 'mid', object: '子方案', cond: '方案结清后未开展方案评价', threshold: `超过 ${cfg.evalDays} 天`, adjustable: true, notify: '方案负责人、财务审核岗', enabled: true },
-    { id: 'roiDeviate', name: '投产比偏离', kind: '执行', level: 'mid', object: '子方案', cond: '执行中投产比与立项测算投产比的偏离度', threshold: '偏离度阈值尚未设定', adjustable: false, notify: '方案负责人、财务审核岗', enabled: false },
+    { id: 'roiDeviate', name: '投产比偏离', kind: '执行', level: 'mid', object: '子方案', cond: '执行中投产比与立项测算投产比的偏离度', threshold: '按子方案已确认基准及阈值', adjustable: true, notify: '方案负责人、财务审核岗', enabled: true },
   ];
 }
-const RULE_OF: Record<string, RuleId> = { p: 'poolLow', o: 'overBudget', c: 'costAhead', t: 'targetLag', d: 'settleDue', e: 'evalDue', w: 'approvalSlow' };
+const RULE_OF: Record<string, RuleId> = { p: 'poolLow', o: 'overBudget', c: 'costAhead', t: 'targetLag', d: 'settleDue', e: 'evalDue', w: 'approvalSlow', roi: 'roiDeviate' };
 
 /* ====================== 预警事项 ====================== */
 export interface MAlert extends Alert {
@@ -106,12 +107,14 @@ function enrich(lc: LCState, schemes: Scheme[], a: Alert, today: string, users: 
   const owner = schemeOwner(lc, s, users);
   const base = { ...a, rule, object: s.basic.name, orgId: s.basic.orgId, channel: s.basic.channel, owner, notify: uniq([owner, roleInBranch('finance', s.basic.orgId)]) };
   const e = execOf(s, rt, today);
+  const ruleCfg = executionRule(lc, rt);
+  if (rule === 'roiDeviate') { const roi = executionRoi(lc, s, rt, today); return { ...base, value: `实际 ${roi.actual?.toFixed(2)}，基准 ${roi.baseline}，偏离 ${pct(roi.deviation)}（规则 v${roi.version}）`, threshold: `低于基准 ${Math.round(roi.threshold * 100)}%` }; }
   if (rule === 'overBudget') {
     const full = costAt(s, rt, s.basic.periodEnd!);
     return { ...base, value: `全期预计应兑 ${yuan(full)} 元`, threshold: `预算占用 ${yuan(rt.occupied)} 元`, gap: full - rt.occupied };
   }
-  if (rule === 'costAhead') return { ...base, value: `投入进度 ${pct(e.costRate)}，领先时间进度 ${((e.costRate - e.timeRate) * 100).toFixed(1)} 个百分点`, threshold: `超过 ${Math.round(cfg.costAhead * 100)} 个百分点` };
-  if (rule === 'targetLag') return { ...base, value: `${e.targetLabel}达成 ${pct(e.targetRate)}，落后时间进度 ${((e.timeRate - (e.targetRate ?? 0)) * 100).toFixed(1)} 个百分点`, threshold: `超过 ${Math.round(cfg.targetLag * 100)} 个百分点` };
+  if (rule === 'costAhead') return { ...base, value: `投入进度 ${pct(e.costRate)}，领先时间进度 ${((e.costRate - e.timeRate) * 100).toFixed(1)} 个百分点`, threshold: `超过 ${Math.round(ruleCfg.costAhead * 100)} 个百分点` };
+  if (rule === 'targetLag') return { ...base, value: `${e.targetLabel}达成 ${pct(e.targetRate)}，落后时间进度 ${((e.timeRate - (e.targetRate ?? 0)) * 100).toFixed(1)} 个百分点`, threshold: `超过 ${Math.round(ruleCfg.targetLag * 100)} 个百分点` };
   if (rule === 'settleDue') return { ...base, value: a.desc.split('：').slice(1).join('：'), threshold: `超过 ${SETTLE_DUE_DAYS} 天` };
   return { ...base, value: a.desc.split('：').slice(1).join('：'), threshold: `超过 ${cfg.evalDays} 天` };
 }
@@ -150,7 +153,7 @@ export function scanAlerts(c: Ctx, opt: { firstAt?: (a: MAlert) => string | unde
     const firstAt = opt.firstAt?.(a) ?? c.now;
     const rec: AlertRecord = { id: `AR${++lc.seq}`, key: a.key, rule: a.rule, level: a.level, kind: a.kind, title: a.title, object: a.object, desc: `${a.value}（阈值：${a.threshold}）`, link: a.link, orgId: a.orgId, channel: a.channel, schemeId: a.schemeId, poolId: a.poolId, docId: a.docId, firstAt, owner: a.owner, notified: a.notify, actions: [] };
     lc.alertRecords!.unshift(rec);
-    a.notify.forEach((to) => lc.notices.unshift({ id: `N${++lc.seq}`, time: firstAt, to, text: `预警：${a.title}｜${a.object}`, link: `/monitor?tab=alert&rec=${rec.id}` }));
+    a.notify.forEach((to) => lc.notices.unshift({ id: `N${++lc.seq}`, time: firstAt, to, text: `预警：${a.title}｜${a.object}`, link: rec.schemeId ? `/archive/${rec.schemeId}?tab=exec&section=r&rec=${rec.id}` : `/monitor?tab=alert&rec=${rec.id}` }));
     added += 1;
   });
   const keys = new Set(live.map((a) => a.key));

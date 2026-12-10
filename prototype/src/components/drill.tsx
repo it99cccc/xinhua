@@ -10,6 +10,7 @@ import { DIM_NAME, dimKey, fmtRate, fmtRoi, fmtWan, fmtYuan, rollup, total, type
 const num: React.CSSProperties = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
 const N = ({ children, strong }: { children: ReactNode; strong?: boolean }) => <span style={{ ...num, fontWeight: strong ? 600 : undefined }}>{children}</span>;
 
+export type DrillPath = { dim: Dim; key: string; label: string }[];
 export interface DrillProps {
   facts: Fact[];
   /** 自上而下的维度层级，末层应为 scheme */
@@ -21,11 +22,14 @@ export interface DrillProps {
   /** 进入方案档案时打开的页签 */
   archiveTab?: string;
   emptyText?: string;
+  onScheme?: (id: string) => void;
+  pathState?: [DrillPath, (path: DrillPath) => void];
 }
 
-export function DrillTable({ facts, levels, rootLabel, mode, archiveTab, emptyText = '当前条件下没有方案' }: DrillProps) {
+export function DrillTable({ facts, levels, rootLabel, mode, archiveTab, onScheme, pathState, emptyText = '当前条件下没有方案' }: DrillProps) {
   const nav = useNavigate();
-  const [path, setPath] = useState<{ dim: Dim; key: string; label: string }[]>([]);
+  const localPath = useState<DrillPath>([]);
+  const [path, setPath] = pathState ?? localPath;
   const depth = Math.min(path.length, levels.length - 1);
   const cur = useMemo(() => path.slice(0, depth).reduce((fs, p) => fs.filter((f) => dimKey(f, p.dim) === p.key), facts), [facts, path, depth]);
   const dim = levels[depth];
@@ -33,7 +37,7 @@ export function DrillTable({ facts, levels, rootLabel, mode, archiveTab, emptyTe
   const sum = useMemo(() => total(cur), [cur]);
   const leaf = dim === 'scheme';
   const hasMoney = cur.some((f) => f.money), hasHead = cur.some((f) => !f.money);
-  const open = (a: Agg) => (leaf ? nav(`/archive/${a.key}${archiveTab ? `?tab=${archiveTab}` : ''}`) : setPath([...path.slice(0, depth), { dim, key: a.key, label: a.label }]));
+  const open = (a: Agg) => (leaf ? onScheme ? onScheme(a.key) : nav(`/archive/${a.key}${archiveTab ? `?tab=${archiveTab}` : ''}`) : setPath([...path.slice(0, depth), { dim, key: a.key, label: a.label }]));
 
   const cols: ColumnsType<Agg> = [
     { title: DIM_NAME[dim], render: (_v, a) => <a onClick={() => open(a)}>{a.label}{!leaf && <RightOutlined style={{ fontSize: 10, marginLeft: 6 }} />}</a> },

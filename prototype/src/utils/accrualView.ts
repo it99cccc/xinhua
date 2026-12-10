@@ -48,7 +48,7 @@ export function liveAt(lc: LCState, schemes: Scheme[], u: Unit, month: string): 
   });
 }
 
-export const sapIface = (lc: Pick<LCState, 'ifaces'>, doc: Doc): IfaceLog | undefined => lc.ifaces.find((i) => i.docId === doc.id && i.system === 'SAP' && i.biz === '月度预提');
+export const sapIface = (lc: Pick<LCState, 'ifaces'>, doc: Doc): IfaceLog | undefined => lc.ifaces.find((i) => i.docId === doc.id && i.system === 'SAP' && ['月度预提', '临时预提'].includes(i.biz));
 export function docStatus(lc: Pick<LCState, 'ifaces'>, doc: Doc): MonthStatus {
   if (doc.status === 'draft') return '待提交';
   if (doc.status === 'approving') return '审批中';
@@ -63,7 +63,7 @@ export function docStatus(lc: Pick<LCState, 'ifaces'>, doc: Doc): MonthStatus {
 }
 export interface MonthInfo { month: string; status: MonthStatus; doc?: Doc; amount: number | null; count: number; adjusted: number }
 export function monthInfo(lc: LCState, schemes: Scheme[], u: Unit, month: string, today: string): MonthInfo {
-  const doc = unitDocs(lc, u).filter((d) => d.payload.month === month).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+  const doc = unitDocs(lc, u).filter((d) => d.payload.month === month && d.payload.accrualKind !== 'temporary').sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   if (doc) return { month, status: docStatus(lc, doc), doc, amount: doc.amount, count: doc.payload.accrual?.length ?? 0, adjusted: doc.payload.accrual?.filter((l) => l.final !== l.calc).length ?? 0 };
   const cur = today.slice(0, 7);
   if (month > cur) return { month, status: '未到期', amount: null, count: 0, adjusted: 0 };
@@ -106,8 +106,8 @@ export interface BasisRow {
   /** 审批通过时按当时已兑现重新核定的调整额 */
   recheck: number;
 }
-export function basisRows(lc: Pick<LCState, 'pools' | 'runtimes'>, schemes: Scheme[], lines: Line[], month: string): BasisRow[] {
-  const end = monthEnd(month);
+export function basisRows(lc: Pick<LCState, 'pools' | 'runtimes'>, schemes: Scheme[], lines: Line[], month: string, cutoff?: string): BasisRow[] {
+  const end = cutoff ?? monthEnd(month);
   return lines.map((line) => {
     const s = schemes.find((x) => x.id === line.schemeId);
     const settled = line.settledAt ?? null;
@@ -181,7 +181,7 @@ export function traceOf(lc: Pick<LCState, 'entries'>, schemeId: string): Trace {
 export interface CheckItem { key: string; title: string; ok: boolean; detail: string; schemeIds?: string[]; docIds?: string[] }
 export function monthChecks(lc: LCState, schemes: Scheme[], u: Unit, month: string): CheckItem[] {
   const docs = unitDocs(lc, u);
-  const doc = docs.filter((d) => d.payload.month === month).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+  const doc = docs.filter((d) => d.payload.month === month && d.payload.accrualKind !== 'temporary').sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   const st = doc ? docStatus(lc, doc) : undefined;
   const done = doc?.status === 'approved';
   // 应纳入：已通过的预提单以单内明细为准；未办结时按当前数据测算

@@ -2,6 +2,7 @@
 node_modules/
 prototype/dist/
 .vite-cache/
+.vite-cache-one/
 *.tsbuildinfo
 __pycache__/
 *.py[cod]

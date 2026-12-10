@@ -1,3 +1,8 @@
+import { SchemeBoard } from '../monitor/SchemeBoard';
+import { HandleDrawer } from '../monitor/AlertCenter';
+import { PublicationPanel, AccrualTasks } from '../monitor/ExecutionPanels';
+import { alertViews } from '@/utils/monitor';
+import { safeExecutionReturn, patchParams } from '@/utils/executionNavigation';
 /** 方案档案：子方案从立项到评价的完整视图，汇集规则、预算、执行、预提兑现、评价与全部单据，是各模块互相跳转的枢纽 */
 import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -7,7 +12,7 @@ import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useLC, useAct } from '@/store/lifecycle';
 import { useStore } from '@/store';
 import { SchemeStatusTag } from '@/components/common';
-import { BudgetBar, BudgetLegend, DocLink, DocStatusTag, DocTypeTag, Kpi, LifeSteps, Money, RateBar, Section, TrendChart } from '@/components/lc';
+import { BudgetBar, BudgetLegend, DocLink, DocStatusTag, DocTypeTag, Kpi, LifeSteps, Money, RateBar, Section } from '@/components/lc';
 import { adjustDownRoom, createAdjust, createTerminate, discardChange, duePeriods, genEvaluate, genSettle, holdSettle, isBusy, terminateFloor } from '@/utils/engine';
 import { SETTLE_CYCLE_NAME, balanceOf, canOperate, costAt, dayNum, execOf, pct, periodsOf, poolName, roiText, settleCycle, settlePay, versionAt, versionState, wan, yuan, type Balance } from '@/utils/lc';
 import { alertsOf } from '@/utils/insight';
@@ -122,7 +127,7 @@ export default function Archive() {
           </div>
           <BudgetBar b={sb} /><div style={{ marginTop: 6 }}><BudgetLegend /></div>
         </Section>
-        {started && rt.kind === 'rule' && <Section title="执行进度" extra={<a onClick={() => setSp({ tab: 'exec' })}>执行明细</a>}>
+        {started && rt.kind === 'rule' && <Section title="执行进度" extra={<a onClick={() => setSp(patchParams(sp, { tab: 'exec' }))}>执行明细</a>}>
           <Flex gap={24} wrap>
             {[{ k: '时间进度', v: exec.timeRate, c: '#9ca3af' }, { k: '投入进度（应兑/现行预算）', v: exec.costRate, c: exec.costRate - exec.timeRate > 0.1 ? '#dc2626' : '#1d4ed8' }, { k: `${exec.targetLabel}达成`, v: exec.targetRate ?? 0, c: exec.timeRate - (exec.targetRate ?? 0) > 0.15 ? '#d97706' : '#059669' }].map((x) => (
               <div key={x.k} style={{ flex: 1, minWidth: 200 }}><Flex justify="space-between"><span className="muted">{x.k}</span><b>{pct(x.v)}</b></Flex><RateBar value={x.v} mark={x.k === '时间进度' ? undefined : exec.timeRate} color={x.c} /></div>
@@ -208,45 +213,15 @@ export default function Archive() {
     </>
   );
 
-  const execTab = !started ? <Empty style={{ padding: 40 }} description={s.status === 'approved' ? `方案将于 ${s.basic.periodStart} 开始执行` : '方案尚未发布，暂无执行数据'} /> : rt.kind === 'ledger' ? <Empty style={{ padding: 40 }} description="台账登记型子方案按实际发生金额结算，不做过程监控" /> : (
-    <>
-      <div className="kpi-grid">
-        <Kpi label="时间进度" value={pct(exec.timeRate)} />
-        <Kpi label="累计应兑" value={wan(exec.cost)} hint={`投入进度 ${pct(exec.costRate)}`} />
-        <Kpi label="全期预计应兑" value={wan(full)} color={full > rt.occupied && live ? '#dc2626' : undefined} hint={`预算占用 ${wan(rt.occupied)}`} />
-        <Kpi label={exec.targetLabel} value={exec.targetUnit === '元' ? wan(exec.actual) : exec.actual?.toLocaleString()} unit={exec.targetUnit === '元' ? undefined : exec.targetUnit} hint={`目标 ${exec.targetUnit === '元' ? wan(exec.target) : exec.target?.toLocaleString()}，达成 ${pct(exec.targetRate)}`} />
-        <Kpi label="达标人数 / 参与人数" value={`${exec.reach.toLocaleString()} / ${exec.people.toLocaleString()}`} hint={`达标率 ${pct(exec.reach / exec.people)}`} />
-      </div>
-      <div className="half-col">
-        <Section title="进度趋势"><TrendChart series={exec.series} lines={[{ key: 'time', name: '时间进度', color: '#9ca3af', dash: true }, { key: 'cost', name: '投入进度', color: '#1d4ed8' }, { key: 'target', name: '目标达成', color: '#059669' }]} /></Section>
-        <Section title="机构达成">
-          <Table size="small" rowKey="org" dataSource={exec.byOrg} pagination={{ pageSize: 6, hideOnSinglePage: true, size: 'small' }}
-            columns={[
-              { title: '机构', dataIndex: 'org' },
-              { title: `目标${exec.targetUnit === '元' ? '（万元）' : ''}`, align: 'right', render: (_v, r) => (exec.targetUnit === '元' ? (r.target / 10000).toFixed(0) : r.target) },
-              { title: `达成${exec.targetUnit === '元' ? '（万元）' : ''}`, align: 'right', render: (_v, r) => (exec.targetUnit === '元' ? (r.actual / 10000).toFixed(0) : r.actual) },
-              { title: '达成率', width: 150, render: (_v, r) => <Flex gap={6} align="center"><div style={{ flex: 1 }}><RateBar value={r.target ? r.actual / r.target : 0} mark={exec.timeRate} color="#059669" /></div><span style={{ width: 46, textAlign: 'right', fontSize: 12 }}>{pct(r.target ? r.actual / r.target : 0, 0)}</span></Flex> },
-              { title: '应兑（元）', align: 'right', render: (_v, r) => <Money v={r.cost} /> },
-            ]} />
-        </Section>
-      </div>
-      {live && <Section title="临界人员（距下一档差距最小）">
-        <Table size="small" rowKey="agentCode" dataSource={exec.nearMiss} pagination={false}
-          columns={[
-            { title: '工号', dataIndex: 'agentCode', width: 120 }, { title: '姓名', dataIndex: 'name', width: 100 }, { title: '机构', dataIndex: 'org' },
-            { title: `当前${exec.targetLabel}`, align: 'right', render: (_v, r) => `${r.value.toLocaleString()} ${exec.targetUnit}` },
-            { title: '距下一档', align: 'right', render: (_v, r) => <Typography.Text type="warning">{r.gap.toLocaleString()} {exec.targetUnit}</Typography.Text> },
-            { title: '下一档', dataIndex: 'next', width: 90 },
-          ]} />
-      </Section>}
-    </>
-  );
+  const views = alertViews(lc, schemes, user, today).filter(v => v.rec.schemeId === s.id);
+  const execTab = <SchemeBoard key={s.id} embedded schemeId={s.id} views={views} onClose={() => {}} onHandle={rec => setSp(patchParams(sp, { section: 'r', rec }), { replace: true })} />;
 
   const periods = periodsOf(s, rt);
   const docOfPeriod = (label: string) => settleDocs.find((x) => x.payload.period === label && (isBusy(x) || x.status === 'approved'));
   const settleDocs = docs.filter((d) => d.type === 'settle');
   const settleTab = (
     <>
+      <AccrualTasks schemeId={s.id} />
       <Section title={`兑现期次（${rt.kind === 'ledger' ? '按实际发生金额结算' : SETTLE_CYCLE_NAME[settleCycle(s)]}）`} extra={<span className="muted">兑现按期次顺序办理，前一期兑现单审批通过后方可生成后一期</span>}>
         <Table size="small" rowKey="label" dataSource={periods} pagination={false} locale={{ emptyText: rt.terminate ? '方案已终止，无待兑现期次' : '方案期间确定后生成兑现期次' }}
           columns={[
@@ -321,6 +296,7 @@ export default function Archive() {
     <div>
       <div className="archive-top">
         <Flex align="center" gap={12} wrap style={{ marginBottom: 8 }}>
+          {sp.get('from') === 'monitor' && <Button type="primary" size="small" onClick={() => nav(safeExecutionReturn(sp.get('returnTo')))}>返回执行监控</Button>}
           {m && <Button size="small" icon={<ArrowLeftOutlined aria-hidden="true" />} onClick={() => nav(`/plans/${m.id}`)}>返回主方案</Button>}
           <Breadcrumb items={[{ title: <a onClick={() => nav('/plans')}>方案中心</a> }, ...(m ? [{ title: <a onClick={() => nav(`/plans/${m.id}`)}>{m.name}</a> }] : []), { title: s.basic.name }]} />
         </Flex>
@@ -330,6 +306,7 @@ export default function Archive() {
             <div className="muted" style={{ marginTop: 2 }}>{s.code && !s.code.startsWith('（') ? `${s.code}　` : ''}v{s.version}　{orgAndChannel}｜{s.basic.periodStart} 至 {s.basic.periodEnd}</div>
           </div>
           <Space wrap>
+            <Button onClick={() => nav(`/monitor?focus=${s.id}`)}>在全局监控中查看</Button>
             {canEditDraft && rt.kind === 'rule' && <Button type="primary" onClick={() => nav(`/schemes/${s.id}/basic`)}>继续配置</Button>}
             {canEditDraft && m && <Button onClick={() => nav(`/plans/${m.id}?submit=${s.id}`)}>提交立项</Button>}
             {live && ready && own && can('settle.create') && <Button type="primary" onClick={() => doSettle(ready.label)}>发起兑现（{ready.label}）</Button>}
@@ -343,13 +320,15 @@ export default function Archive() {
           </Space>
         </Flex>
         <div style={{ margin: '14px 0 4px', maxWidth: 980 }}><LifeSteps status={s.status} /></div>
-        <Tabs activeKey={tab} onChange={(k) => setSp(k === 'overview' ? {} : { tab: k }, { replace: true })} style={{ marginBottom: -1 }} items={[
+        <Tabs activeKey={tab} onChange={(k) => setSp(patchParams(sp, { tab: k, section: undefined, rec: undefined }), { replace: true })} style={{ marginBottom: -1 }} items={[
           { key: 'overview', label: '概览' }, { key: 'rules', label: rt.kind === 'ledger' ? '登记内容' : '方案规则' }, { key: 'budget', label: '预算' }, { key: 'exec', label: '执行监控' },
           { key: 'settle', label: '预提与兑现' }, { key: 'eval', label: '评价' }, { key: 'docs', label: `版本、单据与附件（${docs.length}）` },
         ]} />
       </div>
       <div className="page" style={{ paddingTop: 16 }}>
+        {tab === 'rules' && <PublicationPanel schemeId={s.id} />}
         {{ overview, rules, budget, exec: execTab, settle: settleTab, eval: evalTab, docs: docsTab }[tab] ?? overview}
+        {sp.get('rec') && <HandleDrawer view={views.find(v => v.rec.id === sp.get('rec'))} onClose={() => setSp(patchParams(sp, { rec: undefined }), { replace: true })} onScheme={() => setSp(patchParams(sp, { tab: 'exec', section: 'p', rec: undefined }), { replace: true })} />}
       </div>
 
       <Modal title="预算调整" open={adjOpen} okText="提交审批" cancelText="取消" onCancel={() => setAdjOpen(false)} onOk={doAdjust} width={560}>

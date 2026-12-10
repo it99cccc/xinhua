@@ -1,15 +1,21 @@
+import dayjs from 'dayjs';
+import { patchParams } from '@/utils/executionNavigation';
+import { facts, scopeFacts } from '@/utils/analysis';
+import { executionAt, executionBoard, executionDate, executionScheme } from '@/utils/executionView';
+import { ExecutionRulePanel, AccrualTasks } from './ExecutionPanels';
+import { executionRule } from '@/utils/executionRules';
 /** 子方案执行看板：三进度对照、按期次的达成与投入、超预算预测、机构分布（到四级机构）、人员达成与距下一档缺口名单、预警与关联单据 */
 import { useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Alert, Button, Descriptions, Drawer, Empty, Flex, Select, Space, Table, Tabs, Tag, Timeline, Tooltip, Typography } from 'antd';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Alert, Button, DatePicker, Descriptions, Drawer, Empty, Flex, Select, Space, Table, Tabs, Tag, Timeline, Tooltip, Typography } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import { useLC } from '@/store/lifecycle';
 import { useStore } from '@/store';
 import { SchemeStatusTag } from '@/components/common';
 import { DocLink, DocStatusTag, DocTypeTag, Kpi, RateBar, Section } from '@/components/lc';
-import { addDays, pct, yuan } from '@/utils/lc';
+import { pct, yuan } from '@/utils/lc';
 import { fmtWan, fmtYuan } from '@/utils/analysis';
-import { boardOf, timeBasis, toCsv, type AlertView, type BoardOrg, type NearRow, type Seg } from '@/utils/monitor';
+import { timeBasis, toCsv, type AlertView, type BoardOrg, type NearRow, type Seg } from '@/utils/monitor';
 import { channelDisplayName } from '@/utils/labels';
 import { orgName } from '@/mock/library';
 
@@ -36,16 +42,25 @@ function PlanBar({ value, plan, extra, max, color, tip }: { value: number; plan:
   );
 }
 
-export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?: string; views: AlertView[]; onClose: () => void; onHandle: (recId: string) => void }) {
+export function SchemeBoard({ schemeId, views, onClose, onHandle, embedded = false }: { embedded?: boolean; schemeId?: string; views: AlertView[]; onClose: () => void; onHandle: (recId: string) => void }) {
   const nav = useNavigate();
-  const { lc, today } = useLC();
+  const { lc: currentLc, today: currentDate, user } = useLC();
+  const [sp, setSp] = useSearchParams();
+  const today = executionDate(sp.get('asOf'), currentDate);
+  const lc = useMemo(() => executionAt(currentLc, today, currentDate), [currentLc, today, currentDate]);
   const { schemes } = useStore();
-  const s = schemes.find((x) => x.id === schemeId);
-  const rt = lc.runtimes.find((r) => r.schemeId === schemeId);
-  const b = useMemo(() => (s && rt ? boardOf(lc, s, rt, today) : undefined), [lc, s, rt, today]);
+  const rawRt = lc.runtimes.find((r) => r.schemeId === schemeId);
+  const currentScheme = schemes.find(x => x.id === schemeId);
+  const s = useMemo(() => currentScheme && (today === currentDate ? currentScheme : executionScheme(currentScheme, schemes, rawRt)), [currentScheme, today, currentDate, schemes, rawRt]);
+  const result = useMemo(() => s && rawRt ? executionBoard(lc, s, rawRt, today, user, sp.get('org') ?? undefined) : undefined, [lc, s, rawRt, today, user, sp]);
+  const scopeOptions = [...new Set(scopeFacts(facts(currentLc, s ? [s] : [], currentDate), user).map(f => f.org))].map(value => ({ value, label: orgName(value) }));
+  const b = result?.board, rt = result?.runtime, scoped = result?.scoped;
+  const historical = today < currentDate;
+  const setSection = (section: string) => { const p = new URLSearchParams(sp); p.set('section', section); p.delete('rec'); setSp(p, { replace: true }); };
   const [rate, setRate] = useState(0.8);
   const [org, setOrg] = useState<string>();
 
+  if (embedded && (!s || !rt || !b || result?.empty)) return <Empty description={s && !['approved', 'running', 'settling', 'settled', 'evaluated', 'terminated'].includes(s.status) ? '方案尚未完成立项发布，审批通过后展示执行数据' : '所选机构或日期没有本方案执行数据'}>{(sp.get('org') || sp.get('asOf')) && <Button onClick={() => setSp(prev => patchParams(prev, { org: undefined, asOf: undefined }), { replace: true })}>恢复权限范围最新数据</Button>}</Empty>;
   if (!s || !rt || !b) return <Drawer open={!!schemeId} onClose={onClose} size="large" title="执行看板" destroyOnHidden><Empty description="方案不存在或不在查询范围内" /></Drawer>;
   const e = b.e;
   const money = e.targetUnit === '元';
@@ -57,14 +72,14 @@ export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?:
   const docs = lc.docs.filter((d) => d.schemeIds.includes(s.id)).sort((x, y) => y.createdAt.localeCompare(x.createdAt));
   const m = lc.masters.find((x) => x.id === rt.masterId);
   const ahead = e.costRate - e.timeRate, lag = e.timeRate - (e.targetRate ?? 0);
-  const cfg = lc.settings.alert;
+  const cfg = executionRule(lc, rawRt!);
 
   /* 进度与预测 */
   const segMax = Math.max(1, ...b.segs.flatMap((g) => [g.budgetPlan, g.cost, g.forecast]));
   const actMax = Math.max(1, ...b.segs.flatMap((g) => [g.targetPlan, g.actual]));
   const budgetBars = [
     { k: '现行预算', v: rt.estimate ?? 0, c: '#9ca3af' }, { k: '预算占用', v: rt.occupied, c: '#6b7280' }, { k: '全期预计应兑', v: b.full, c: b.over > 0 ? '#dc2626' : '#1d4ed8' },
-    { k: '累计应兑', v: e.cost, c: '#3f6ad8' }, { k: '已预提', v: Math.max(0, rt.accrued), c: '#7aa2f7' }, { k: '已兑现净额', v: rt.settled, c: '#059669' },
+    { k: '累计应兑', v: e.cost, c: '#3f6ad8' }, { k: '已预提', v: scoped ? 0 : Math.max(0, rt.accrued), c: '#7aa2f7' }, { k: '已兑现净额', v: rt.settled, c: '#059669' },
   ];
   const barMax = Math.max(1, ...budgetBars.map((x) => x.v));
   const progress = (
@@ -72,7 +87,7 @@ export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?:
       <div className="kpi-grid">
         <Kpi label="时间进度" value={pct(e.timeRate)} hint={`${s.basic.periodStart} 至 ${s.basic.periodEnd}`} />
         <Kpi label="投入进度" value={pct(e.costRate)} color={ahead > cfg.costAhead ? '#dc2626' : undefined} hint={`累计应兑 ${fmtWan(e.cost)} 万元`} />
-        <Kpi label={`${e.targetLabel}达成`} value={pct(e.targetRate)} color={e.timeRate > 0.2 && lag > cfg.targetLag ? '#d97706' : undefined} hint={`${tv(e.actual)} / ${tv(e.target)} ${tu}`} />
+        <Kpi label={`${e.targetLabel}达成`} value={e.targetRate == null ? '未设目标' : pct(e.targetRate)} color={e.timeRate > 0.2 && lag > cfg.targetLag ? '#d97706' : undefined} hint={`${tv(e.actual)} / ${tv(e.target)} ${tu}`} />
         <Kpi label="达标人数 / 参与人数" value={`${e.reach.toLocaleString()} / ${e.people.toLocaleString()}`} hint={`达标率 ${pct(e.people ? e.reach / e.people : 0)}`} />
         <Kpi label="已兑现净额" value={fmtWan(rt.settled)} unit="万元" hint={`占预算占用 ${pct(rt.occupied ? rt.settled / rt.occupied : 0)}`} />
       </div>
@@ -205,7 +220,7 @@ export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?:
             { title: '触发值 / 阈值', render: (_v, v) => (v.live ? `${v.live.value}（阈值：${v.live.threshold}）` : v.rec.desc) },
             { title: '首次触发', width: 100, render: (_v, v) => v.rec.firstAt.slice(0, 10) },
             { title: '处置', width: 90, render: (_v, v) => `${v.rec.actions.length + v.docs.filter((d) => !v.rec.actions.some((a) => a.docId === d.id)).length} 条` },
-            { title: '', width: 60, render: (_v, v) => <a onClick={() => onHandle(v.rec.id)}>{v.state === '已解除' ? '查看' : '处置'}</a> },
+            { title: '', width: 60, render: (_v, v) => <a onClick={() => onHandle(v.rec.id)}>{historical || v.state === '已解除' ? '查看' : '处置'}</a> },
           ]} />
       </Section>
       <Section title={`关联单据（${docs.length}）`}>
@@ -221,10 +236,11 @@ export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?:
     </>
   );
 
+  const active = ['p', 'o', 'n', 'r'].includes(sp.get('section') ?? '') ? sp.get('section')! : 'p';
   const head = (
     <div style={{ marginBottom: 12 }}>
       <div className="muted">{m ? `${m.name}　` : ''}{orgName(s.basic.orgId)}｜{channelDisplayName(s.basic.channel)}｜{s.basic.periodStart} 至 {s.basic.periodEnd}｜v{s.version}</div>
-      <div className="muted">业绩时间口径：{timeBasis(s)}　数据截至 {addDays(today, -1)}，每日更新（T+1）</div>
+      <div className="muted">业绩时间口径：{timeBasis(s)}　数据截至 {today}，每日更新（T+1）</div>
     </div>
   );
   const body = b.ledger
@@ -238,12 +254,24 @@ export function SchemeBoard({ schemeId, views, onClose, onHandle }: { schemeId?:
       {recordTab}
     </>
     : !b.started ? <><Empty style={{ padding: 32 }} description={`方案将于 ${s.basic.periodStart} 开始执行，开始后展示执行数据`} />{recordTab}</>
-      : <Tabs items={[{ key: 'p', label: '进度与预测', children: progress }, { key: 'o', label: '机构分布', children: orgTab }, { key: 'n', label: `人员达成（临近 ${b.near.filter((x) => x.rate >= 0.8).length} 人）`, children: peopleTab }, { key: 'r', label: `预警与单据（${mine.filter((v) => v.state !== '已解除').length}）`, children: recordTab }]} />;
+      : <Tabs activeKey={active} onChange={setSection} items={[{ key: 'p', label: '进度与预测', children: <>{scoped ? <Alert type="info" title="当前为机构执行份额，期次预测与费用构成仅在方案整体范围展示。" /> : null}{scoped ? <><div className="kpi-grid"><Kpi label="累计应兑" value={fmtWan(e.cost)} unit="万元" /><Kpi label="投入进度" value={pct(e.costRate)} /><Kpi label="目标达成" value={pct(e.targetRate)} /></div>{orgTab}</> : progress}</> }, { key: 'o', label: '机构分布', children: orgTab }, { key: 'n', label: `人员达成（临近 ${b.near.filter((x) => x.rate >= 0.8).length} 人）`, children: peopleTab }, { key: 'r', label: `预警与单据（${mine.filter((v) => v.state !== '已解除').length}）`, children: <>{!historical && <ExecutionRulePanel scheme={s} runtime={rawRt!} />}{recordTab}</> }]} />;
 
+  if (embedded) return <div className="execution-workspace">
+    {head}
+    <Flex gap={12} wrap align="center" style={{ marginBottom: 16 }}>
+      <Typography.Text>执行范围</Typography.Text><Select aria-label="子方案执行机构" allowClear placeholder="权限范围全部机构" style={{ minWidth: 210 }} value={sp.get('org') ?? undefined} options={scopeOptions} onChange={org => setSp(prev => patchParams(prev, { org }), { replace: true })} />
+      <Typography.Text>数据截至</Typography.Text><DatePicker aria-label="子方案数据截止日" allowClear={false} value={dayjs(today)} disabledDate={d => d.format('YYYY-MM-DD') > currentDate} onChange={d => setSp(prev => patchParams(prev, { asOf: d?.format('YYYY-MM-DD') }), { replace: true })} />
+      <Tag>{channelDisplayName(s.basic.channel)}</Tag>{historical && <Button onClick={() => setSp(prev => patchParams(prev, { asOf: undefined }), { replace: true })}>回到最新数据</Button>}
+    </Flex>
+    {historical && <Alert style={{ marginBottom: 12 }} type="info" showIcon title={`历史查看：${today}；金额按已留存流水，进度按留存版本测算。方案状态、预警和办理使用当前数据。`} />}
+    {mine.some(v => v.state !== '已解除') && <Alert type="warning" showIcon style={{ marginBottom: 12 }} title={`本方案有 ${mine.filter(v => v.state !== '已解除').length} 项未解除预警`} action={<Button onClick={() => setSection('r')}>查看并处置</Button>} />}
+    {body}
+    {!historical && <AccrualTasks schemeId={s.id} />}
+  </div>;
   return (
     <Drawer open onClose={onClose} size="large" styles={{ wrapper: { width: 1120 } }} destroyOnHidden
       title={<Space size={10}><span>{s.basic.name}</span><SchemeStatusTag status={s.status} /></Space>}
-      extra={<Button onClick={() => nav(`/archive/${s.id}`)}>方案档案</Button>}>
+      extra={<Button onClick={() => nav(`/archive/${s.id}?tab=exec`)}>方案档案</Button>}>
       {head}
       {body}
     </Drawer>

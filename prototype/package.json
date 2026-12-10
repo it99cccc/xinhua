@@ -10,7 +10,8 @@
     "dev:one": "vite --mode one",
     "build:one": "tsc --noEmit && vite build --mode one",
     "preview:one": "vite preview --mode one",
-    "test:scenarios": "node tests/verify.mjs"
+    "test:scenarios": "node tests/verify.mjs",
+    "test:execution-render": "node tests/verify-execution-render.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.4",

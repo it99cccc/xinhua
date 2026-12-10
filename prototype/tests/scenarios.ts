@@ -5,6 +5,7 @@ import './policy-payments';
 import './composite-regression';
 import './tier-rate-matrix';
 import './feedback-regression';
+import './execution-regression';
 import { groupedQuotaProblem, quotaDimensions, quotaOrderBasis, trialGroupQuota, type Quota } from '@/utils/groupQuota';
 import { analyzeGates, gatePresets } from '@/utils/indicatorGates';
 import { blankComposite, blankDef, defKey, defLines, saveIndicator, referIndicator } from '@/utils/indicatorLib';

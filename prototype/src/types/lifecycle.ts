@@ -74,6 +74,9 @@ export interface MasterRules {
 
 /** 子方案运行信息（与 Scheme 一一对应，键为 Scheme.id） */
 export interface Runtime {
+  executionRule?: { costAhead: number; targetLag: number; roiThreshold: number; roiBaseline?: number; version: number; effectiveAt: string; by: string };
+  ruleHistory?: NonNullable<Runtime['executionRule']>[];
+  deliveries?: { id: string; version: number; orgId: string; channel: string; at: string; by: string; status: '已送达' | '失败'; recipients: string[]; reason?: string }[];
   schemeId: ID;
   masterId: ID;
   /** 建立方案的两个入口，与方案分类无关：rule = 规则配置（系统按规则计算兑现）；ledger = 台账登记（只登记基础信息与规则说明，兑现时导入兑现清单） */
@@ -156,6 +159,12 @@ export interface InitiationItem {
 }
 
 export interface DocPayload {
+  accrualKind?: 'monthly' | 'temporary';
+  accrualCutoff?: string;
+  accrualTrigger?: string;
+  accrualKey?: string;
+  accrualDetails?: { id: string; schemeId: string; version: number; agentCode: string; name: string; org: string; item: string; businessNo: string; due: number; settled: number; amount: number; source: string }[];
+  accrualSnapshots?: { schemeId: string; version: number; cutoff: string; due: number; occupied: number; settled: number; previous: number; uncovered: number }[];
   /* 立项 */
   items?: InitiationItem[];
   resubmittedFrom?: ID[];
@@ -275,7 +284,7 @@ export interface IfaceLog {
   id: ID;
   poolId?: ID;
   time: string;
-  system: '预算管理系统' | 'SAP' | '佣金系统' | '智慧投产分析平台' | '统一身份认证平台';
+  system: '预算管理系统' | 'SAP' | '佣金系统' | '智慧投产分析平台' | '统一身份认证平台' | '财务数据集市';
   direction: '接收' | '推送';
   biz: string;
   ref?: string;

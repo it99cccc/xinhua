@@ -1,0 +1,22 @@
+[
+  {
+    "Url": "http://127.0.0.1:6201/",
+    "Status": 200,
+    "Bytes": 607
+  },
+  {
+    "Url": "http://127.0.0.1:6201/src/pages/Monitor.tsx",
+    "Status": 200,
+    "Bytes": 153271
+  },
+  {
+    "Url": "http://127.0.0.1:6201/src/pages/plan/Archive.tsx",
+    "Status": 200,
+    "Bytes": 183824
+  },
+  {
+    "Url": "http://127.0.0.1:6201/src/components/drill.tsx",
+    "Status": 200,
+    "Bytes": 35256
+  }
+]

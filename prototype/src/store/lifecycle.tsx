@@ -1,3 +1,4 @@
+import { needScan, scanAlerts } from '@/utils/monitor';
 /**
  * 全生命周期数据存取与办理入口。
  * 页面通过 run(fn) 调用联动引擎（utils/engine.ts）：引擎在最新数据的副本上办理，成功后与方案数据一并提交；
@@ -58,6 +59,11 @@ export function LifecycleProvider({ children }: { children: ReactNode }) {
     commit(w);
     return out;
   }, []);
+
+  // Scan at application scope after data commits, independent of the opened page.
+  useEffect(() => {
+    if (needScan(lc, schemes, TODAY)) run(c => scanAlerts(c));
+  }, [lc, schemes, run]);
 
   const value = useMemo<LC>(() => ({
     lc, user, setUser: setUserId, today: TODAY, run,

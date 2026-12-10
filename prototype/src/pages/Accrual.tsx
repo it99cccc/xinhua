@@ -1,3 +1,5 @@
+import { AccrualTasks } from './monitor/ExecutionPanels';
+import { patchParams, safeExecutionReturn } from '@/utils/executionNavigation';
 /** 月度预提：月末对全部在期方案按权责发生制预提（全冲全提，只提未兑现部分），审批后按科目汇总推送 SAP 并回写凭证号 */
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -29,12 +31,12 @@ export default function Accrual() {
   const tab = pickTab(sp.get('tab'), TABS);
   const curMonth = today.slice(0, 7);
   const units = useMemo(() => accrualUnits(lc, visible, user), [lc, visible, user]);
-  const [uSel, setUSel] = useState<string>();
+  const [uSel, setUSel] = useState<string>(() => { const target = visible.find(s => s.id === sp.get('scheme')); return target ? unitKey(unitOfScheme(target)) : ''; });
   // 默认选中本机构可办理的单位
   const unit = units.find((u) => unitKey(u) === uSel) ?? units.find((u) => u.orgId === user.orgId) ?? units[0];
   const [open, setOpen] = useState<string | null>(null);
 
-  const docs = lc.docs.filter((d) => d.type === 'accrual' && d.status !== 'voided' && canSeeOrg(user, d.orgId, d.channel) && (!unit || (d.orgId === unit.orgId && d.channel === unit.channel)))
+  const docs = lc.docs.filter((d) => d.type === 'accrual' && d.payload.accrualKind !== 'temporary' && d.status !== 'voided' && canSeeOrg(user, d.orgId, d.channel) && (!unit || (d.orgId === unit.orgId && d.channel === unit.channel)))
     .sort((a, b) => (b.payload.month ?? '').localeCompare(a.payload.month ?? '') || b.createdAt.localeCompare(a.createdAt));
   const years = [...new Set([curMonth.slice(0, 4), ...docs.map((d) => (d.payload.month ?? '').slice(0, 4))])].filter(Boolean).sort().reverse();
   const [ySel, setYSel] = useState<string>();
@@ -48,7 +50,7 @@ export default function Accrual() {
   const canGen = can('accrual.create') && !!unit && unit.orgId === user.orgId;
   const st = canGen ? accrualState(lc, schemes, user, unit.channel, today) : undefined;
   const genMonth = st?.busy?.payload.month ?? st?.next;
-  const gen = () => { if (!genMonth || !unit) return; const d = act((c) => genAccrual(c, genMonth, unit.channel as never), st?.busy ? undefined : '预提单已生成，请核对后提交'); if (d) nav(`/docs/${d}`); };
+  const gen = () => { if (!genMonth || !unit) return; const d = act((c) => genAccrual(c, genMonth, unit.channel as never), st?.busy ? undefined : '预提单已生成，请核对后提交'); if (d) nav(`/docs/${d}?${new URLSearchParams({ returnTo: `/accrual?${sp}`, scheme: sp.get('scheme') ?? '' })}`); };
   const approved = docs.filter((d) => d.status === 'approved');
   const lastApproved = approved[0];
   const cur = months.find((m) => m.month === curMonth) ?? (unit ? monthInfo(lc, schemes, unit, curMonth, today) : undefined);
@@ -56,7 +58,7 @@ export default function Accrual() {
   const passed = checks.filter((c) => c.ok).length;
   const sel: MonthInfo | undefined = open && unit ? monthInfo(lc, schemes, unit, open, today) : undefined;
   const selLines = sel ? sel.doc?.payload.accrual ?? (sel.status === '未生成' && sel.month === curMonth && unit ? previewLines(lc, schemes, unit, sel.month) : []) : [];
-  const otherSap = lc.ifaces.filter((i) => i.system === 'SAP' && i.biz !== '月度预提' && (() => { const d = lc.docs.find((x) => x.id === i.docId); const s = d && schemes.find((x) => x.id === d.schemeIds[0]); return !!unit && !!s && unitKey(unitOfScheme(s)) === unitKey(unit); })());
+  const otherSap = lc.ifaces.filter((i) => i.system === 'SAP' && !['月度预提', '临时预提'].includes(i.biz) && (() => { const d = lc.docs.find((x) => x.id === i.docId); const s = d && schemes.find((x) => x.id === d.schemeIds[0]); return !!unit && !!s && unitKey(unitOfScheme(s)) === unitKey(unit); })());
   const unitText = unit ? `${orgName(unit.orgId)}｜${unit.channel}` : '';
 
   const exportTrace = () => downloadCsv(`预提余额与核销_${unitText}.csv`, [
@@ -66,11 +68,13 @@ export default function Accrual() {
 
   return (
     <div className="page">
+      {sp.get('returnTo') && <Button style={{ marginBottom: 12 }} onClick={() => nav(safeExecutionReturn(sp.get('returnTo')))}>返回方案执行</Button>}
       <PageHeader title="月度预提" desc="月末按权责发生制对全部在期方案预提，只提未兑现部分：统计期已结束的按实际数，未结束的按预估数；系统先行计算，可逐行调整并说明原因。全冲全提，审批通过后按机构、渠道、预算科目、成本中心汇总推送 SAP，凭证号回写。"
         extra={<Space>
           {units.length > 1 && <Select aria-label="机构与渠道" style={{ width: 200 }} value={unit ? unitKey(unit) : undefined} onChange={setUSel} options={units.map((u) => ({ value: unitKey(u), label: `${orgName(u.orgId)}｜${u.channel}` }))} />}
           {canGen && <Button type="primary" disabled={!genMonth} onClick={gen}>{st?.busy ? `查看 ${genMonth} 预提单` : genMonth ? `生成 ${genMonth} 预提单` : `${st?.last ?? ''} 已完成预提`}</Button>}
         </Space>} />
+      <AccrualTasks schemeId={visible.some(s => s.id === sp.get('scheme')) ? sp.get('scheme')! : undefined} />
       {!unit && <Alert style={{ marginBottom: 12 }} type="info" showIcon title="权限范围内没有在期方案与预提单。" />}
       {canGen && st && <Alert style={{ marginBottom: 12 }} type="info" showIcon title={st.busy ? `${unitText} ${st.busy.payload.month} 预提单 ${st.busy.no} 正在办理中，办结或作废后方可生成其他月份` : st.next ? `${unitText} 当前可生成 ${st.next} 预提单${st.last ? `（最近已完成 ${st.last}）` : ''}` : `${unitText} ${st.last} 已完成预提，下一月份到期后方可生成`}
         description="预提按月逐期办理、全冲全提：已完成预提的月份不能补做或重做；同一机构、渠道只允许一张在办预提单。" />}
@@ -78,10 +82,10 @@ export default function Accrual() {
       {unit && <>
         <div className="kpi-grid">
           <Kpi label="在期方案" value={live.length} unit="个" hint={unitText} />
-          <Kpi label="当前预提余额" value={wan(balance)} hint="已预提未兑现" onClick={() => setSp({ tab: 'trace' }, { replace: true })} />
+          <Kpi label="当前预提余额" value={wan(balance)} hint="已预提未兑现" onClick={() => setSp(prev => patchParams(prev, { tab: 'trace' }), { replace: true })} />
           <Kpi label="最近一次预提" value={lastApproved?.payload.month ?? '—'} hint={lastApproved ? `${wan(lastApproved.amount)}，${lastApproved.payload.voucher ? `凭证 ${lastApproved.payload.voucher}` : docStatus(lc, lastApproved)}` : undefined} />
           <Kpi label={`${curMonth} 预提`} value={cur?.status ?? '—'} hint={cur?.doc ? cur.doc.no : cur?.count ? `应纳入 ${cur.count} 个子方案` : undefined} color={cur ? MONTH_STATUS_COLOR[cur.status] : undefined} onClick={() => setOpen(curMonth)} />
-          <Kpi label="月结检查" value={`${passed} / ${checks.length}`} unit="项通过" color={passed === checks.length ? '#059669' : '#d97706'} onClick={() => setSp({ tab: 'check' }, { replace: true })} />
+          <Kpi label="月结检查" value={`${passed} / ${checks.length}`} unit="项通过" color={passed === checks.length ? '#059669' : '#d97706'} onClick={() => setSp(prev => patchParams(prev, { tab: 'check' }), { replace: true })} />
         </div>
         <Section title="月度清单" extra={<Space size={12}>{years.length > 1 && <Segmented size="small" value={year} onChange={(v) => setYSel(String(v))} options={years.map((y) => ({ value: y, label: `${y}年` }))} />}<span className="muted">点击月份查看计提依据与推送汇总</span></Space>}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 }}>
@@ -98,7 +102,7 @@ export default function Accrual() {
             })}
           </div>
         </Section>
-        <Tabs activeKey={tab} onChange={(k) => setSp(k === 'docs' ? {} : { tab: k }, { replace: true })} items={[
+        <Tabs activeKey={tab} onChange={(k) => setSp(prev => patchParams(prev, { tab: k === 'docs' ? undefined : k }), { replace: true })} items={[
           { key: 'docs', label: `预提单（${docs.length}）`, children:
             <Table size="middle" rowKey="id" dataSource={docs} pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: 'max-content' }} locale={{ emptyText: '暂无预提单' }}
               columns={[

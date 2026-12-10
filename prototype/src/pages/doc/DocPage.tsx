@@ -1,3 +1,4 @@
+import { safeExecutionReturn } from '@/utils/executionNavigation';
 /** 单据：九类单据共用一个页面。上部为单据正文，下部为审批轨迹、联动结果与办理操作 */
 import { ApprovalMore } from '@/components/ApprovalMore';
 import { BudgetDocExtra } from '@/components/budget/DocExtras';
@@ -410,6 +411,7 @@ function DocumentDetail() {
 
   return (
     <div className="page">
+      {query.get('returnTo') && <Button style={{ marginBottom: 12 }} onClick={() => nav(safeExecutionReturn(query.get('returnTo')))}>返回来源工作区</Button>}
       <Breadcrumb style={{ marginBottom: 8 }} items={[{ title: <a onClick={() => nav('/approvals')}>审批中心</a> }, { title: `${DOC_NAME[doc.type]} ${doc.no}` }]} />
       <Flex justify="space-between" align="flex-start" gap={16} style={{ marginBottom: 12 }}>
         <div>

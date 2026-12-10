@@ -1,0 +1,15 @@
+
+> xinhua-scheme-config-design@0.1.0 test:execution-render
+> node tests/verify-execution-render.mjs
+
+PASS /monitor?sort=due&page=2 (21806 chars)
+PASS /monitor?tab=alert (18788 chars)
+PASS /monitor?tab=publish (12392 chars)
+PASS /monitor?tab=accrual (8217 chars)
+PASS /archive/S-HB-31?tab=exec&from=monitor&returnTo=%2Fmonitor%3Fpage%3D2 (28667 chars)
+PASS /archive/S-HB-31?tab=exec&section=r (24816 chars)
+PASS /archive/S-HB-31?tab=exec&asOf=2026-10-31 (9712 chars)
+PASS /archive/S-HB-31?tab=exec&asOf=2026-11-25 (26268 chars)
+PASS /accrual?scheme=S-HB-31&returnTo=%2Farchive%2FS-HB-31%3Ftab%3Dexec (23397 chars)
+PASS /docs/D1255?scheme=S-HB-31&returnTo=%2Fmonitor (45954 chars)
+PASS 10 route rendering cases; world=3.42 Mi characters

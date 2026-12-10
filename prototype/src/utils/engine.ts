@@ -1,3 +1,4 @@
+import { captureAccrualDetails, reconcileAccrualDetails } from './accrualDetails';
 /**
  * 单据与联动引擎：所有跨模块联动在这里集中实现。
  * 每个函数接收“当前数据 + 当前用户 + 当前时间”，直接修改传入的数据副本；管控不通过时抛出 BizError。
@@ -440,17 +441,20 @@ function finish(c: Ctx, doc: Doc) {
         const closed = !LIVE.includes(s.status) || rt.terminate?.kind === '全部终止';
         const fin = closed ? 0 : Math.min(Math.max(0, l.final - paid), accrualCap(rt));
         if (fin !== l.final) { l.submitted = l.final; l.final = fin; l.recheck = closed ? '审批通过时方案已结清或终止，不再预提' : `审批通过时按当时已兑现重新核定（审批期间已兑现 ${yuan(paid)} 元）`; }
+        l.prev = rt.accrued;
         const delta = l.final - rt.accrued;
-        if (delta) entry(c, l.poolId, delta > 0 ? '预提' : '预提冲回', { accrued: delta }, { docId: doc.id, schemeId: l.schemeId, note: `${p.month} 月末预提（全冲全提）` });
+        if (delta) entry(c, l.poolId, delta > 0 ? '预提' : '预提冲回', { accrued: delta }, { docId: doc.id, schemeId: l.schemeId, note: `${p.accrualCutoff ?? p.month} ${p.accrualKind === 'temporary' ? '临时' : '月度'}预提（全冲全提）` });
         rt.accrued = l.final;
         event(c, rt, `${p.month} 预提 ${yuan(l.final)} 元（${l.basis}）`, doc.id);
         const pool = lc.pools.find((x) => x.id === l.poolId)!;
         bySubject.set(pool.subject, (bySubject.get(pool.subject) ?? 0) + l.final);
       });
+      reconcileAccrualDetails(doc, lc);
       doc.amount = p.accrual!.reduce((a, l) => a + l.final, 0);
       p.voucher = `SAP${p.month!.replace('-', '')}${String(lc.seq).padStart(5, '0')}`;
-      iface(c, { system: 'SAP', direction: '推送', biz: '月度预提', ref: doc.no, docId: doc.id, summary: `${orgName(doc.orgId)}｜${doc.channel}｜${[...bySubject.keys()].join('、')}（按机构-渠道-预算科目-成本中心汇总）`, amount: doc.amount, status: '成功', receipt: `凭证号 ${p.voucher}` });
+      iface(c, { system: 'SAP', direction: '推送', biz: p.accrualKind === 'temporary' ? '临时预提' : '月度预提', ref: doc.no, docId: doc.id, summary: `${orgName(doc.orgId)}｜${doc.channel}｜${[...bySubject.keys()].join('、')}（按机构-渠道-预算科目-成本中心汇总）`, amount: doc.amount, status: '成功', receipt: `凭证号 ${p.voucher}` });
       iface(c, { system: '智慧投产分析平台', direction: '推送', biz: '预提数据', ref: doc.no, docId: doc.id, summary: `${p.month} 预提明细 ${p.accrual!.length} 个子方案`, amount: doc.amount, status: '成功' });
+      if (p.accrualDetails?.length) iface(c, { system: '财务数据集市', direction: '推送', biz: '预提明细', ref: doc.no, docId: doc.id, summary: `${p.accrualCutoff} 人—事—单明细 ${p.accrualDetails.length} 条`, amount: doc.amount, status: '成功', receipt: `批次 ${doc.id}，明细与汇总金额一致` });
       break;
     }
     case 'settle': {
@@ -824,26 +828,35 @@ const accrualDocs = (lc: LCState, orgId: string, channel: string) => lc.docs.fil
 /** 预提办理进度：最近已通过月份、在办预提单、可生成的月份范围（已通过月份及以前关账；存在预提余额时须逐月办理） */
 export function accrualState(lc: LCState, schemes: Scheme[], u: User, channel: string, date: string): { last?: string; busy?: Doc; next?: string; balance: number } {
   const docs = accrualDocs(lc, u.orgId, channel);
-  const last = docs.filter((d) => d.status === 'approved').map((d) => d.payload.month!).sort().pop();
+  const last = docs.filter((d) => d.status === 'approved' && d.payload.accrualKind !== 'temporary').map((d) => d.payload.month!).sort().pop();
   const balance = lc.runtimes.reduce((a, rt) => { const s = schemes.find((x) => x.id === rt.schemeId); return a + (s && s.basic.channel === channel && canOperate(u, s.basic.orgId, s.basic.channel) ? rt.accrued : 0); }, 0);
   const cur = date.slice(0, 7);
   const next = !last ? cur : nextMonth(last) > cur ? undefined : balance > 0 ? nextMonth(last) : cur;
   return { last, busy: docs.find((d) => isBusy(d)), next, balance };
 }
 /** 生成月度预提单（由财务审核岗办理）。channel 不传时取当前用户渠道 */
-export function genAccrual(c: Ctx, month: string, channel?: Doc['channel']): string {
+export function genAccrual(c: Ctx, month: string, channel?: Doc['channel'], opt: { kind?: 'monthly' | 'temporary'; cutoff?: string; trigger?: string } = {}): string {
   const lc = c.w.lc;
-  if (c.user.role !== 'finance') fail('月度预提由财务审核岗生成并提交，请联系本机构财务审核岗办理');
+  if (c.user.role !== 'finance' || !hasPerm(lc, c.user, 'accrual.create')) fail('预提由有权限的财务审核岗生成并提交，请联系本机构财务审核岗办理');
   const orgId = c.user.orgId; const ch = channel ?? c.user.channel ?? '个险';
+  const kind = opt.kind ?? 'monthly';
+  const cutoff = kind === 'temporary' ? opt.cutoff ?? today(c) : monthEnd(month);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cutoff) || !Number.isFinite(Date.parse(cutoff)) || new Date(cutoff).toISOString().slice(0, 10) !== cutoff || cutoff.slice(0, 7) !== month || (kind === 'temporary' && cutoff > today(c))) fail('请选择有效的统计截止日，临时预提不得选择未来日期');
+  if (kind === 'temporary' && !opt.trigger?.trim()) fail('请选择关键节点并填写触发原因');
+  const key = `${orgId}|${ch}|${kind}|${cutoff}|${opt.trigger ?? '月末'}|${c.w.schemes.filter(s => s.basic.channel === ch && canOperate(c.user, s.basic.orgId, ch)).map(s => `${s.id}:v${s.version}`).sort().join(',')}`;
+  const prior = accrualDocs(lc, orgId, ch).find(d => d.payload.accrualKey === key);
+  if (prior) return prior.id;
   const st = accrualState(lc, c.w.schemes, c.user, ch, today(c));
+  const latest = accrualDocs(lc, orgId, ch).filter(d => d.status === 'approved').map(d => d.payload.accrualCutoff ?? monthEnd(d.payload.month!)).sort().pop();
+  if (latest && cutoff < latest) fail(`已有截至 ${latest} 的有效预提，请勿用较早快照覆盖余额`);
   if (st.busy) {
-    if (st.busy.payload.month === month) return st.busy.id;
+    if (st.busy.payload.month === month && (st.busy.payload.accrualKind ?? 'monthly') === kind && kind === 'monthly') return st.busy.id;
     fail(`${st.busy.payload.month} 预提单 ${st.busy.no}（${stateText(st.busy)}）尚未办结。同一机构、渠道只允许一张在办预提单，请先办结或作废后再生成其他月份`);
   }
   if (month > today(c).slice(0, 7)) fail('不能生成未来月份的预提单');
   if (st.last && month <= st.last) fail(`${st.last} 及以前月份已完成预提并关账，不能补做或重做。当前可生成 ${nextMonth(st.last)} 及以后月份的预提单`);
-  if (st.last && month > nextMonth(st.last) && st.balance > 0) fail(`当前仍有预提余额 ${yuan(st.balance)} 元，预提须逐月办理（全冲全提）。请先生成 ${nextMonth(st.last)} 预提单`);
-  const end = monthEnd(month);
+  if (kind === 'monthly' && st.last && month > nextMonth(st.last) && st.balance > 0) fail(`当前仍有预提余额 ${yuan(st.balance)} 元，预提须逐月办理（全冲全提）。请先生成 ${nextMonth(st.last)} 预提单`);
+  const end = cutoff;
   const lines = lc.runtimes.flatMap((rt) => {
     const s = c.w.schemes.find((x) => x.id === rt.schemeId);
     if (!s || !rt.poolId || !canOperate(c.user, s.basic.orgId, s.basic.channel) || s.basic.channel !== ch) return [];
@@ -859,18 +872,22 @@ export function genAccrual(c: Ctx, month: string, channel?: Doc['channel']): str
     return [{ ...base, basis: dayNum(s.basic.periodEnd!) <= dayNum(end) ? '实际数' as const : '预估数' as const, calc, final: calc }];
   });
   if (!lines.length) fail(`${month} 没有需要预提的在期方案`);
-  const doc = newDoc(c, 'accrual', { title: `${month.slice(0, 4)}年${Number(month.slice(5))}月预提（${orgName(orgId)}｜${ch}）`, orgId, channel: ch, schemeIds: lines.map((l) => l.schemeId), amount: lines.reduce((a, l) => a + l.final, 0), payload: { month, accrual: lines } });
+  const doc = newDoc(c, 'accrual', { title: `${month.slice(0, 4)}年${Number(month.slice(5))}月预提（${orgName(orgId)}｜${ch}）`, orgId, channel: ch, schemeIds: lines.map((l) => l.schemeId), amount: lines.reduce((a, l) => a + l.final, 0), payload: { month, accrual: lines, accrualKind: kind, accrualCutoff: cutoff, accrualTrigger: opt.trigger, accrualKey: key } });
+  if (kind === 'temporary') doc.title = `${cutoff} 临时预提（${orgName(orgId)}｜${ch}）`;
+  captureAccrualDetails(lc, c.w.schemes, doc);
   log(c, '生成预提单', doc.title);
   return doc.id;
 }
 export function setAccrualLine(c: Ctx, docId: string, schemeId: string, final: number, reason: string) {
   const doc = docOf(c, docId);
+  if (doc.type !== 'accrual' || doc.createdBy !== c.user.id || c.user.role !== 'finance' || !canOperate(c.user, doc.orgId, doc.channel)) fail('仅本机构预提单发起人可调整明细');
   if (doc.status !== 'draft') fail('单据已提交，不能修改');
   const l = doc.payload.accrual!.find((x) => x.schemeId === schemeId) ?? fail('预提明细不存在');
   const rt = rtOf(c, schemeId); const cap = accrualCap(rt);
   if (!(final >= 0)) fail('预提金额不能为负数');
   if (final > cap) fail(`预提金额不得超过上限 ${yuan(cap)} 元（预算占用 ${yuan(rt.occupied)} − 已兑现 ${yuan(rt.settled)}）。如预计应兑超出预算占用，请先办理预算追加`);
   l.final = final; l.reason = reason; l.cap = cap;
+  reconcileAccrualDetails(doc);
   doc.amount = doc.payload.accrual!.reduce((a, x) => a + x.final, 0);
   doc.log.push({ time: c.now, user: who(c), action: '调整预提金额', comment: `${schemeOf(c, schemeId).basic.name}：${yuan(l.calc)} → ${yuan(final)} 元；${reason}` });
 }
